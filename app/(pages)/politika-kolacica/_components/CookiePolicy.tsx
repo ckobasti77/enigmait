@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 type TableRow = string[];
 
@@ -89,7 +90,7 @@ export default function CookiePolicy() {
               <span className="font-semibold text-theme-primary">
                 Poslednja izmena:
               </span>{" "}
-              [DATUM]
+              23. avgust 2026.
             </div>
           </header>
 
@@ -97,12 +98,19 @@ export default function CookiePolicy() {
             <Section title="1. Ko obrađuje podatke">
               <p>
                 Sajt <span className="font-medium text-theme-primary">enigmait.rs</span>{" "}
-                održava <span className="font-medium text-theme-primary">[PUN POSLOVNI NAZIV]</span>,
-                [ADRESA], matični broj [MB], PIB [PIB].
+                održava <span className="font-medium text-theme-primary">Enigma Digital</span>.
               </p>
               <p>
                 Za pitanja o kolačićima i ličnim podacima:{" "}
-                <span className="font-medium text-theme-primary">[EMAIL]</span>.
+                <span className="font-medium text-theme-primary">office@enigmait.rs</span>.
+              </p>
+              <p className="rounded-2xl border border-theme theme-card-muted px-4 py-3 text-theme-muted">
+                <span className="font-semibold text-theme-primary">
+                  [DOPUNITI PO REGISTRACIJI]
+                </span>{" "}
+                — kada firma bude registrovana, ovde se dodaju pun poslovni
+                naziv, sedište, matični broj i PIB. Do tada ovaj odeljak
+                ostaje ovakav, isti kao na stranici Politika privatnosti.
               </p>
             </Section>
 
@@ -139,7 +147,7 @@ export default function CookiePolicy() {
                       [
                         "enigma_consent_v1",
                         "localStorage",
-                        "Enigma IT",
+                        "Enigma Digital",
                         "Pamti tvoj izbor o kolačićima, da te ne pitamo pri svakoj poseti",
                         "Do brisanja podataka pregledača",
                       ],
@@ -226,14 +234,22 @@ export default function CookiePolicy() {
                 prosleđuje Meti podatak o toj poseti preko Conversions API-ja.
               </p>
               <p>
-                Tom prilikom se šalju: podaci o tvom pregledaču
-                (user-agent), oznaka klika na oglas (<code className="text-theme-primary">fbc</code>) ako
-                postoji, i jedinstvena oznaka događaja. Tvoja IP adresa se
-                kod nas čuva isključivo u vidu{" "}
+                Tom prilikom se šalju: tvoja IP adresa, podaci o tvom
+                pregledaču (user-agent), oznaka klika na oglas (
+                <code className="text-theme-primary">fbc</code>) ako
+                postoji, i jedinstvena oznaka događaja.
+              </p>
+              <p>
+                IP adresu zadržavamo{" "}
                 <span className="font-medium text-theme-primary">
-                  nepovratnog heša
+                  samo do trenutka slanja Meti
+                </span>
+                , nakon čega je brišemo iz svojih zapisa. Za našu internu
+                statistiku klikova čuvamo isključivo{" "}
+                <span className="font-medium text-theme-primary">
+                  nepovratan heš
                 </span>{" "}
-                — original ne zadržavamo.
+                adrese, iz kojeg se original ne može rekonstruisati.
               </p>
               <p>
                 Ta oznaka događaja služi da se poseta izmerena na serveru i
@@ -307,7 +323,7 @@ export default function CookiePolicy() {
               </ul>
               <p>
                 Zahtev šalji na{" "}
-                <span className="font-medium text-theme-primary">[EMAIL]</span>.
+                <span className="font-medium text-theme-primary">office@enigmait.rs</span>.
               </p>
               <p>
                 Ako smatraš da obrađujemo tvoje podatke suprotno propisima,
@@ -320,7 +336,24 @@ export default function CookiePolicy() {
               </p>
             </Section>
 
-            <Section title="8. Izmene ove politike">
+            <Section title="8. Veza sa Politikom privatnosti">
+              <p>
+                Ova politika pokriva samo kolačiće i slične tehnologije u
+                tvom pregledaču. Širu obradu ličnih podataka — pravni osnov,
+                rokove čuvanja, međunarodne prenose i tvoja prava u punom
+                obimu — opisuje{" "}
+                <Link href="/privacy" className="font-medium text-theme-primary underline">
+                  Politika privatnosti
+                </Link>
+                .
+              </p>
+              <p>
+                Ako se dve politike razilaze u nečemu, greška je naša i
+                ispravljamo je; javi nam na office@enigmait.rs.
+              </p>
+            </Section>
+
+            <Section title="9. Izmene ove politike">
               <p>
                 Politiku menjamo kada se promeni ono što sajt stvarno radi.
                 Datum poslednje izmene stoji na vrhu.
@@ -332,7 +365,7 @@ export default function CookiePolicy() {
             <p>
               Pitanja o ovoj politici ili zahtev vezan za tvoje podatke pošalji
               na{" "}
-              <span className="font-medium text-theme-primary">[EMAIL]</span>.
+              <span className="font-medium text-theme-primary">office@enigmait.rs</span>.
             </p>
           </footer>
         </div>
