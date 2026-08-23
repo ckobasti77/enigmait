@@ -112,7 +112,6 @@ const CookieConsent = () => {
             Koristimo neophodne kolačiće da sajt radi. Uz vaš pristanak koristimo
             i kolačiće za analitiku i marketing kako bismo razumeli posete i
             merili kampanje. Vi birate šta dozvoljavate.{" "}
-            {/* TODO: create the /politika-kolacica route with the real policy. */}
             <a
               href="/politika-kolacica"
               className="text-theme-primary underline underline-offset-2 transition-theme hover:opacity-80"

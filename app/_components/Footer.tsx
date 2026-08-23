@@ -119,6 +119,9 @@ export default function Footer() {
             <Link href="/brand" className="transition-theme hover:text-theme-primary">
               Smernice brenda
             </Link>
+            <Link href="/politika-kolacica" className="transition-theme hover:text-theme-primary">
+              Politika kolačića
+            </Link>
             <CookieSettingsLink />
           </div>
         </div>
