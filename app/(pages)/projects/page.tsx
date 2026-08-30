@@ -9,7 +9,19 @@ export const metadata: Metadata = {
   title: "Projekti — Enigma Digital",
   description:
     "Sajtovi i web-shopovi koje smo izradili: frizerski salon, turistička agencija, e-commerce, građevina, video nadzor i digitalni marketing.",
+  alternates: {
+    canonical: "/projects",
+  },
+  openGraph: {
+    title: "Projekti — Enigma Digital",
+    description:
+      "Sajtovi i web-shopovi koje smo izradili: frizerski salon, turistička agencija, e-commerce, građevina, video nadzor i digitalni marketing.",
+    type: "website",
+    locale: "sr_RS",
+    url: "/projects",
+  },
 };
+
 
 /**
  * Kako radimo, sažeto u jedan red u hero-u. Ranije je to bila cela sekcija sa

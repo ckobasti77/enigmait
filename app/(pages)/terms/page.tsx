@@ -1,10 +1,24 @@
-import React from 'react'
-import TermsOfService from './_components/TermsOfService'
+import type { Metadata } from "next";
+import TermsOfService from "./_components/TermsOfService";
 
-const page = () => {
-  return (
-    <TermsOfService />
-  )
+export const metadata: Metadata = {
+  title: "Uslovi korišćenja — Enigma Digital",
+  description:
+    "Pravila i uslovi pod kojima koristite sajt i digitalne usluge Enigma Digital.",
+  alternates: {
+    canonical: "/terms",
+  },
+  openGraph: {
+    title: "Uslovi korišćenja — Enigma Digital",
+    description:
+      "Pravila i uslovi pod kojima koristite sajt i digitalne usluge Enigma Digital.",
+    type: "website",
+    locale: "sr_RS",
+    url: "/terms",
+  },
+};
+
+export default function Page() {
+  return <TermsOfService />;
 }
 
-export default page

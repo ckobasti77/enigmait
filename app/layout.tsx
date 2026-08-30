@@ -107,10 +107,47 @@ const microgramma = localFont({
   display: "swap",
 });
 
+import {
+  SITE_DEFAULT_DESCRIPTION,
+  SITE_DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+} from "@/constants/site";
+
 export const metadata: Metadata = {
-  title: "Enigma Digital",
-  description: "Digitalni proizvodi koji pretvaraju radoznalost u lojalne klijente.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_DEFAULT_TITLE,
+    template: `%s — ${SITE_NAME}`,
+  },
+  description: SITE_DEFAULT_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "sr_RS",
+    siteName: SITE_NAME,
+    title: SITE_DEFAULT_TITLE,
+    description: SITE_DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+    images: [
+      {
+        url: "/icon.png",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Digitalni proizvodi`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_DEFAULT_TITLE,
+    description: SITE_DEFAULT_DESCRIPTION,
+    images: ["/icon.png"],
+  },
 };
+
 
 // viewport-fit=cover is what makes every env(safe-area-inset-*) in the app
 // resolve to a real value - without it the navbar's inset padding and the

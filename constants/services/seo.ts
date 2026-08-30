@@ -10,18 +10,24 @@ import { servicePages } from "./index";
  */
 export function buildServiceMetadata(slug: DisciplineKey): Metadata {
   const content = servicePages[slug];
+  const url = `/services/${slug}`;
 
   return {
     title: content.seo.title,
     description: content.seo.description,
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
       title: content.seo.title,
       description: content.seo.description,
       type: "website",
       locale: "sr_RS",
+      url,
     },
   };
 }
+
 
 /**
  * One `@graph` per page: Service + FAQPage (mapped from the same array the

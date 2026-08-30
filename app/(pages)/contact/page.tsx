@@ -8,7 +8,19 @@ export const metadata: Metadata = {
   title: "Kontakt — Enigma Digital",
   description:
     "Pošaljite brief — vraćamo prva pitanja u roku od 12 sati, a plan, tim i rok u roku od 48. Remote-first tim kroz EMEA sate.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Kontakt — Enigma Digital",
+    description:
+      "Pošaljite brief — vraćamo prva pitanja u roku od 12 sati, a plan, tim i rok u roku od 48. Remote-first tim kroz EMEA sate.",
+    type: "website",
+    locale: "sr_RS",
+    url: "/contact",
+  },
 };
+
 
 const CONTACT_JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
