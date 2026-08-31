@@ -1,3 +1,4 @@
+import { OG_IMAGE } from "@/constants/site";
 import type { Metadata } from "next";
 import { Mail, Phone } from "lucide-react";
 
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "sr_RS",
     url: "/contact",
+    // Next metadata ne spaja duboko: bez ovoga stranica ostaje bez og:image.
+    images: [OG_IMAGE],
   },
 };
 

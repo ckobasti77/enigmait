@@ -1,3 +1,4 @@
+import { OG_IMAGE } from "@/constants/site";
 import type { Metadata } from "next";
 import ServicesView from "./_components/ServicesView";
 
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "sr_RS",
     url: "/services",
+    // Next metadata ne spaja duboko: bez ovoga stranica ostaje bez og:image.
+    images: [OG_IMAGE],
   },
 };
 

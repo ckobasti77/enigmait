@@ -1,3 +1,4 @@
+import { buildOpenGraph } from "@/constants/site";
 import type { Metadata } from "next";
 
 import { disciplines, type DisciplineKey } from "@/constants/disciplines";
@@ -18,13 +19,13 @@ export function buildServiceMetadata(slug: DisciplineKey): Metadata {
     alternates: {
       canonical: url,
     },
-    openGraph: {
+    // Kroz buildOpenGraph, ne ručno: ručno napisan openGraph blok ZAMENJUJE
+    // roditeljski i tiho gubi `images`, pa stranica ostane bez og:image.
+    openGraph: buildOpenGraph({
       title: content.seo.title,
       description: content.seo.description,
-      type: "website",
-      locale: "sr_RS",
       url,
-    },
+    }),
   };
 }
 

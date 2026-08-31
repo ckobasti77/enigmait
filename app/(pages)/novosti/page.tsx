@@ -7,7 +7,7 @@ import {
   fetchQueryWithRevalidate,
   type PublicPostSummary,
 } from "@/lib/convex";
-import { SITE_NAME, SITE_URL } from "@/constants/site";
+import { SITE_NAME, SITE_URL, OG_IMAGE } from "@/constants/site";
 import NovostiFeed from "./_components/NovostiFeed";
 
 export const revalidate = 3600;
@@ -27,6 +27,8 @@ export const metadata: Metadata = {
     locale: "sr_RS",
     siteName: SITE_NAME,
     url: `${SITE_URL}/novosti`,
+    // Next metadata ne spaja duboko: bez ovoga stranica ostaje bez og:image.
+    images: [OG_IMAGE],
   },
 };
 
