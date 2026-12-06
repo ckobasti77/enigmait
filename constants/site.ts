@@ -1,4 +1,13 @@
-export const SITE_NAME = "Enigma Digital";
+export const SITE_NAME = "Enigma IT";
+
+/**
+ * Naslov za `openGraph.title` / JSON-LD. `metadata.title` stranice nosi SAMO
+ * naziv stranice: ime dodaje title template iz `app/layout.tsx`. OG naslov
+ * nema template, pa ime dodaje ova funkcija - tačno jednom.
+ */
+export function withSiteName(title: string): string {
+  return `${title} — ${SITE_NAME}`;
+}
 // Produkcija služi na www: `https://enigmait.rs` vraća 308 na
 // `https://www.enigmait.rs` (provereno 29.08.2026). Kanonik, sitemap i
 // metadataBase moraju da pokazuju na adresu koja STVARNO služi, ne na onu
@@ -6,7 +15,7 @@ export const SITE_NAME = "Enigma Digital";
 // pokazuje na stranicu koja ne odgovara direktno.
 // Ako se ikad pređe na apex bez www, menja se SAMO ova linija (+ Vercel).
 export const SITE_URL = "https://www.enigmait.rs";
-export const SITE_DEFAULT_TITLE = "Enigma Digital";
+export const SITE_DEFAULT_TITLE = "Enigma IT";
 export const SITE_DEFAULT_DESCRIPTION =
   "Digitalni proizvodi koji pretvaraju radoznalost u lojalne klijente.";
 
