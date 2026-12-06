@@ -111,7 +111,7 @@ export async function submitContact(
     });
 
     const to = process.env.CONTACT_EMAIL_TO ?? 'jovanm028@gmail.com';
-    const fromName = process.env.CONTACT_EMAIL_FROM_NAME ?? 'Enigma Digital';
+    const fromName = process.env.CONTACT_EMAIL_FROM_NAME ?? 'Enigma IT';
     const from = `${fromName} <${process.env.CONTACT_EMAIL_FROM}>`;
 
     if (process.env.CONTACT_EMAIL_FROM !== process.env.CONTACT_SMTP_USER) {

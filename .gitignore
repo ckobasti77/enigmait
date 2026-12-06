@@ -67,3 +67,9 @@ blender/refs/
 
 # 100 skilova (~5 MB) - lokalni alati, ne kod projekta
 .claude/skills/
+
+# lokalni renderi za drustvene mreze
+renders/
+
+# lokalni privremeni fajlovi
+tmp/

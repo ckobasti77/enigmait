@@ -10,6 +10,7 @@ const eslintConfig = [
       "build/**",
       "next-env.d.ts",
       "public/assets/fonts/**",
+      ".claude/worktrees/**",
     ],
   },
   ...nextVitals,

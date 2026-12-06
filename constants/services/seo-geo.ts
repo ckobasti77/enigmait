@@ -209,7 +209,7 @@ export const seoGeo: ServicePageContent = {
   },
 
   seo: {
-    title: "SEO i GEO optimizacija — Enigma Digital",
+    title: "SEO i GEO optimizacija",
     description:
       "Tehnički SEO za crawlere i strukturirani odgovori za AI pretrage. Auditi, 90-dnevni roadmap i implementacija sa merljivim rastom.",
   },

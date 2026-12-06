@@ -9,7 +9,7 @@ export function Hero() {
     // pushes the content past the fold and there is nothing left to centre.
     // The navbar overlays the top on purpose.
     <section
-      aria-label="Enigma Digital hero"
+      aria-label="Enigma IT hero"
       className="site-gutter relative flex min-h-svh w-full items-center pb-16 pt-28 lg:py-8"
     >
       <div className="site-container grid items-center gap-10 lg:grid-cols-2 lg:gap-16">

@@ -213,7 +213,7 @@ export const webDevelopment: ServicePageContent = {
   },
 
   seo: {
-    title: "Izrada web sajtova i platformi — Enigma Digital",
+    title: "Izrada web sajtova i platformi",
     description:
       "Next.js i TypeScript platforme sa performansama, observability-jem i skalabilnošću od prvog sprinta. Od marketing sajta do SaaS proizvoda.",
   },

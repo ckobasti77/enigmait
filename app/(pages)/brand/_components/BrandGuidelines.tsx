@@ -11,10 +11,10 @@ export default function BrandGuidelines() {
               Smernice brenda
             </span>
             <h1 className="font-aeonik text-4xl font-medium leading-tight md:text-5xl">
-              Održavanje priče Enigma Digital brenda doslednom na svakoj tački kontakta
+              Održavanje priče Enigma IT brenda doslednom na svakoj tački kontakta
             </h1>
             <p className="max-w-2xl text-base leading-relaxed text-theme-muted">
-              Ove smernice pomažu članovima tima, partnerima i saradnicima da komuniciraju Enigma Digital brend jasno i samouvereno. Koristite ih kao okvir kada u naše ime kreirate copy, vizuale ili iskustva.
+              Ove smernice pomažu članovima tima, partnerima i saradnicima da komuniciraju Enigma IT brend jasno i samouvereno. Koristite ih kao okvir kada u naše ime kreirate copy, vizuale ili iskustva.
             </p>
             <div className="rounded-3xl border border-theme theme-card px-5 py-4 text-sm text-theme-muted transition-theme">
               <span className="font-semibold text-theme-primary">Poslednje ažuriranje:</span> 7. oktobar 2025.

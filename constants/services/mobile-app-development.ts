@@ -210,7 +210,7 @@ export const mobileAppDevelopment: ServicePageContent = {
   },
 
   seo: {
-    title: "Izrada mobilnih aplikacija — Enigma Digital",
+    title: "Izrada mobilnih aplikacija",
     description:
       "React Native, Flutter i native iOS/Android timovi. Iskustva od 60 fps, 99.5% sesija bez pada i predaja u prodavnice bez trenja.",
   },

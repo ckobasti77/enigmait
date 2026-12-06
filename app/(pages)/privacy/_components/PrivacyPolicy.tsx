@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
               Politika privatnosti
             </span>
             <h1 className="font-aeonik text-4xl font-medium leading-tight md:text-5xl">
-              Kako Enigma Digital štiti vaše podatke dok isporučuje rezultate
+              Kako Enigma IT štiti vaše podatke dok isporučuje rezultate
             </h1>
             <p className="max-w-2xl text-base leading-relaxed text-theme-muted">
               Ova Politika privatnosti objašnjava koje podatke prikupljamo, zašto ih prikupljamo i kako štitimo pojedince i timove koji nam poveravaju projekte. Važi za naš sajt, klijentske angažmane i povezanu komunikaciju.

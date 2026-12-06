@@ -421,7 +421,7 @@ const NavLinksMobile = ({
           <p className="text-right text-[11px] leading-relaxed text-white/20">
             © {new Date().getFullYear()}
             <br />
-            Enigma Digital
+            Enigma IT
           </p>
         </div>
       </div>

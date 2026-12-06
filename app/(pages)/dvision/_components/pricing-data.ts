@@ -135,24 +135,82 @@ export function meseci(n: number): string {
   return "meseci";
 }
 
+export type ComparisonCategory =
+  | "Brending i identitet"
+  | "Launch foundation"
+  | "Marketing, QA i rast";
+
 export interface ComparisonRow {
+  category: ComparisonCategory;
   label: string;
   /** [starter, pro, ultra]. true = check, false = none, string = custom text. */
   values: [string | boolean, string | boolean, string | boolean];
 }
 
 export const COMPARISON: ComparisonRow[] = [
-  { label: "Naming: predlozi / runde revizija", values: ["2 / 1", "3 / 2", "3 / 2"] },
-  { label: "Provera kolizije žiga i domena", values: [true, true, true] },
-  { label: "Logo i paleta boja", values: [true, true, true] },
-  { label: "Brand book", values: [false, false, true] },
-  { label: "In-product terminologija (meni, installer, EULA)", values: [false, true, true] },
-  { label: "One-pager sajt + waitlist", values: [true, true, true] },
-  { label: "Changelog i dokumentacija", values: [false, true, true] },
-  { label: "Demo video plug-in-a", values: [false, true, true] },
-  { label: "Marketing retainer (kanali)", values: [false, true, true] },
-  { label: "Beta ops + founder voice", values: [false, true, true] },
-  { label: "Profesionalni QA", values: [false, "aneks", "uključen"] },
-  { label: "YouTube kanal + SEO stranice", values: [false, false, true] },
-  { label: "PR / eventi / pricing strategy", values: [false, false, true] },
+  {
+    category: "Brending i identitet",
+    label: "Naming: predlozi / runde revizija",
+    values: ["2 / 1", "3 / 2", "3 / 2"],
+  },
+  {
+    category: "Brending i identitet",
+    label: "Provera kolizije žiga i domena",
+    values: [true, true, true],
+  },
+  {
+    category: "Brending i identitet",
+    label: "Logo i paleta boja",
+    values: [true, true, true],
+  },
+  {
+    category: "Brending i identitet",
+    label: "Brand book",
+    values: [false, false, true],
+  },
+  {
+    category: "Brending i identitet",
+    label: "In-product terminologija (meni, installer, EULA)",
+    values: [false, true, true],
+  },
+  {
+    category: "Launch foundation",
+    label: "One-pager sajt + waitlist",
+    values: [true, true, true],
+  },
+  {
+    category: "Launch foundation",
+    label: "Changelog i dokumentacija",
+    values: [false, true, true],
+  },
+  {
+    category: "Launch foundation",
+    label: "Demo video plug-in-a",
+    values: [false, true, true],
+  },
+  {
+    category: "Marketing, QA i rast",
+    label: "Marketing retainer (kanali)",
+    values: [false, true, true],
+  },
+  {
+    category: "Marketing, QA i rast",
+    label: "Beta ops + founder voice",
+    values: [false, true, true],
+  },
+  {
+    category: "Marketing, QA i rast",
+    label: "Profesionalni QA",
+    values: [false, "aneks", "uključen"],
+  },
+  {
+    category: "Marketing, QA i rast",
+    label: "YouTube kanal + SEO stranice",
+    values: [false, false, true],
+  },
+  {
+    category: "Marketing, QA i rast",
+    label: "PR / eventi / pricing strategy",
+    values: [false, false, true],
+  },
 ];

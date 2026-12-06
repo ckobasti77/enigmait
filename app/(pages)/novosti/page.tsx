@@ -7,20 +7,20 @@ import {
   fetchQueryWithRevalidate,
   type PublicPostSummary,
 } from "@/lib/convex";
-import { SITE_NAME, SITE_URL, OG_IMAGE } from "@/constants/site";
+import { SITE_NAME, SITE_URL, OG_IMAGE, withSiteName } from "@/constants/site";
 import NovostiFeed from "./_components/NovostiFeed";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Novosti i uvidi — Enigma Digital",
+  title: "Novosti i uvidi",
   description:
     "Tehnički uvidi, arhitektonske odluke, analize kvarova i iskustva iz razvoja digitalnih proizvoda i AI sistema.",
   alternates: {
     canonical: "/novosti",
   },
   openGraph: {
-    title: "Novosti i uvidi — Enigma Digital",
+    title: withSiteName("Novosti i uvidi"),
     description:
       "Tehnički uvidi, arhitektonske odluke, analize kvarova i iskustva iz razvoja digitalnih proizvoda i AI sistema.",
     type: "website",

@@ -100,8 +100,11 @@ Contact form uses a Next.js server action with nodemailer. Requires env vars: `C
 
 ## Fonts
 
-Four local fonts loaded in root layout via `next/font/local`:
-- `--font-deltha` (display)
-- `--font-terminal` (terminal-grotesque)
-- `--font-aeonik` (body, default via `font-aeonik`)
-- `--font-broken-console` (monospace accent)
+Five local fonts loaded in root layout via `next/font/local`:
+- `--font-microgramma` (Microgramma D Extended Bold, 700 only; headings - every `h1`/`h2` inside `.app-shell` gets it from an unlayered rule in `globals.css`, `.heading-display` / `.font-display` give it to anything else; `data-display-font="off"` opts out)
+- `--font-aeonik` (Aeonik 300/400/700 + italics; body copy, default on `<body>` via `font-aeonik`)
+- `--font-broken-console` (monospace accent; kickers and labels via `font-broken-console` / `font-accent`, and the typed console)
+- `--font-deltha` - loaded, but its only consumer is `components/EnigmaLogo.tsx`, which nothing imports. Effectively unused; kept, not deleted.
+- `--font-terminal` (terminal-grotesque) - loaded, never referenced anywhere. Effectively unused; kept, not deleted.
+
+Brand guidelines (`constants/brand-guidelines.ts`, "Tipografija") describe only the first three.

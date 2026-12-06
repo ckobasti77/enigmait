@@ -194,7 +194,7 @@ export const PACKAGE_DETAILS: PackageDetail[] = [
         name: "Predaja",
         window: "Kraj",
         body:
-          "Završni fajlovi (logo, paleta, smernice) + sajt. Preuzimaš sve i nastavljaš kako hoćeš — bez ikakve daljnje obaveze.",
+          "Završni fajlovi (logo, paleta, smernice) + sajt. Preuzimaš sve i nastavljaš kako hoćeš — bez ikakve dalje obaveze.",
       },
     ],
     pricingLines: [
@@ -205,7 +205,7 @@ export const PACKAGE_DETAILS: PackageDetail[] = [
     idealFor: [
       "Proizvodi koji tek validiraju ideju i žure sa sajtom i imenom",
       "Samci osnivači kojima treba branding bez marketing mašinerije",
-      "Svako ko želi waitlist i profesionalan prv utisak, a da ne ulaže u retainer",
+      "Svako ko želi waitlist i profesionalan prvi utisak, a da ne ulaže u retainer",
     ],
     pdfBase: "dvision-starter",
   },
@@ -265,7 +265,7 @@ export const PACKAGE_DETAILS: PackageDetail[] = [
     badge: "Najveća ušteda",
     featured: pro.featured,
     summary:
-      "Isti kompletan Pro program, samo na godinu dana: launch sprint (1–3) plus growth faza (4–12). Plaćaš godišnje unapred i dobijaš 2 meseca besplatna — efektivna cena ispod mesečne.",
+      "Isti kompletan Pro program, samo na godinu dana: launch sprint (1–3) plus growth faza (4–12). Plaćaš godišnje unapred i dobijaš 2 meseca besplatno — efektivna cena ispod mesečne.",
     oneTime: pro.oneTime,
     hasRetainer: true,
     retainerMonthly: YEARLY_EFFECTIVE_MONTHLY,
@@ -288,15 +288,15 @@ export const PACKAGE_DETAILS: PackageDetail[] = [
         highlight: true,
       },
       {
-        label: `Popust (${YEARLY_FREE_MONTHS} meseca besplatna)`,
+        label: `Popust (${YEARLY_FREE_MONTHS} meseca besplatno)`,
         value: `−${formatEu(RETAINER_MONTHLY * YEARLY_FREE_MONTHS)} €`,
-        note: `${YEARLY_FREE_MONTHS} meseca besplatna · −17%`,
+        note: `${YEARLY_FREE_MONTHS} meseca besplatno · −17%`,
       },
     ],
     idealFor: [
       "Timovi koji ozbiljno razmatraju godinu dana i žele najbolju cenu",
       "Proizvodi kojima treba growth mašinerija nakon lansiranja, a ne samo launch",
-      "Osnivači koji mogu da plate godišnje unapred i žele 2 meseca besplatna",
+      "Osnivači koji mogu da plate godišnje unapred i žele 2 meseca besplatno",
     ],
     pdfBase: "dvision-pro-godina",
   },
@@ -325,7 +325,7 @@ export const PACKAGE_DETAILS: PackageDetail[] = [
         name: "Launch sprint",
         window: `Mesec 1–${LAUNCH_MONTHS}`,
         body:
-          "Marketing retainer + PR, eventi i pricing strategy. Public QA report objavljujemo kao launch sadržaj — dokaz kvaliteta koji gradi povjerenje.",
+          "Marketing retainer + PR, eventi i pricing strategy. Public QA report objavljujemo kao launch sadržaj — dokaz kvaliteta koji gradi poverenje.",
       },
     ],
     pricingLines: [
@@ -359,7 +359,7 @@ export const PACKAGE_DETAILS: PackageDetail[] = [
     accent: ultra.accent,
     badge: ultra.badge,
     summary:
-      "Ultimativni paket na godinu dana: sve iz Ultra (QA, brand book, PR) plus growth faza nakon lansiranja. Plaćaš godišnje unapred, dobijaš 2 meseca besplatna i imaš pokrivenost tokom cele godine.",
+      "Ultimativni paket na godinu dana: sve iz Ultra (QA, brand book, PR) plus growth faza nakon lansiranja. Plaćaš godišnje unapred, dobijaš 2 meseca besplatno i imaš pokrivenost tokom cele godine.",
     oneTime: ultra.oneTime,
     hasRetainer: true,
     retainerMonthly: YEARLY_EFFECTIVE_MONTHLY,
@@ -388,9 +388,9 @@ export const PACKAGE_DETAILS: PackageDetail[] = [
         highlight: true,
       },
       {
-        label: `Popust (${YEARLY_FREE_MONTHS} meseca besplatna)`,
+        label: `Popust (${YEARLY_FREE_MONTHS} meseca besplatno)`,
         value: `−${formatEu(RETAINER_MONTHLY * YEARLY_FREE_MONTHS)} €`,
-        note: `${YEARLY_FREE_MONTHS} meseca besplatna · −17%`,
+        note: `${YEARLY_FREE_MONTHS} meseca besplatno · −17%`,
       },
     ],
     idealFor: [

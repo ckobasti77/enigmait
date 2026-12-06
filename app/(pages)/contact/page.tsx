@@ -1,4 +1,5 @@
-import { OG_IMAGE } from "@/constants/site";
+import { Suspense } from "react";
+import { OG_IMAGE, SITE_NAME, withSiteName } from "@/constants/site";
 import type { Metadata } from "next";
 import { Mail, Phone } from "lucide-react";
 
@@ -6,17 +7,18 @@ import AutoTypingConsole from "@/components/ui/auto-typing-console";
 import ContactForm from "./_components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Kontakt — Enigma Digital",
+  title: "Kontakt",
   description:
     "Pošaljite brief — vraćamo prva pitanja u roku od 12 sati, a plan, tim i rok u roku od 48. Remote-first tim kroz EMEA sate.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Kontakt — Enigma Digital",
+    title: withSiteName("Kontakt"),
     description:
       "Pošaljite brief — vraćamo prva pitanja u roku od 12 sati, a plan, tim i rok u roku od 48. Remote-first tim kroz EMEA sate.",
     type: "website",
+    siteName: SITE_NAME,
     locale: "sr_RS",
     url: "/contact",
     // Next metadata ne spaja duboko: bez ovoga stranica ostaje bez og:image.
@@ -28,11 +30,11 @@ export const metadata: Metadata = {
 const CONTACT_JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "ContactPage",
-  name: "Kontakt — Enigma Digital",
+  name: "Kontakt — Enigma IT",
   url: "/contact",
   mainEntity: {
     "@type": "Organization",
-    name: "Enigma Digital",
+    name: "Enigma IT",
     email: "office@enigmait.rs",
     telephone: "+44 20 4577 1943",
   },
@@ -114,7 +116,9 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <ContactForm />
+          <Suspense fallback={<div className="contact-glass min-h-[540px]" />}>
+            <ContactForm />
+          </Suspense>
         </div>
       </section>
 

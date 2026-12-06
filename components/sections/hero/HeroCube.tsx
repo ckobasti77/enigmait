@@ -268,7 +268,7 @@ export default function HeroCube({ className }: { className?: string }) {
     <div
       ref={ref}
       role="img"
-      aria-label="Enigma Digital mark drawn as one continuous line"
+      aria-label="Enigma IT mark drawn as one continuous line"
       className={clsx("relative aspect-square w-full", className)}
     >
       <Canvas

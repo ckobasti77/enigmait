@@ -3,9 +3,10 @@ import { fetchQuery } from "convex/nextjs";
 import { api, type PublicPostDetail, POST_CATEGORIES } from "@/lib/convex";
 import fs from "fs";
 import path from "path";
+import { SITE_NAME } from "@/constants/site";
 
 export const runtime = "nodejs";
-export const alt = "Enigma Digital — Novosti";
+export const alt = "Enigma IT — Novosti";
 export const size = {
   width: 1200,
   height: 630,
@@ -33,7 +34,7 @@ export default async function Image({
   const categoryLabel = categoryKey
     ? POST_CATEGORIES[categoryKey]?.label || categoryKey
     : "Uvidi iz prakse";
-  const authorName = post?.authorName || "Enigma Digital";
+  const authorName = post?.authorName || SITE_NAME;
   const readingMinutes = post?.readingMinutes
     ? `${post.readingMinutes} min čitanja`
     : null;
@@ -116,7 +117,7 @@ export default async function Image({
                 color: "#f3f7ff",
               }}
             >
-              ENIGMA DIGITAL
+              {SITE_NAME.toUpperCase()}
             </span>
           </div>
 

@@ -4,67 +4,27 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowLeft, Check, Download } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Download } from "lucide-react";
 import Link from "next/link";
 
 import AutoTypingConsole from "@/components/ui/auto-typing-console";
+import { Card, RevealCard } from "@/components/ui/card";
 import CtaButton from "@/components/ui/cta-button";
 import { cn } from "@/lib/utils";
 
-import { type PackageDetail } from "./detail-data";
-import { type AccentKey, formatEu, meseci } from "./pricing-data";
+import {
+  type PackageDetail,
+  type PackageSlug,
+  detailSlug,
+} from "./detail-data";
+import {
+  TIERS,
+  YEARLY_DISCOUNT_PERCENT,
+  formatEu,
+  meseci,
+} from "./pricing-data";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-/**
- * Per-package accent treatment, mirroring PricingCard's ramp so a detail page
- * feels like the same family as the card it came from. Classes are written out
- * in full (never interpolated) so Tailwind can see them.
- */
-const ACCENT: Record<
-  AccentKey,
-  {
-    eyebrow: string;
-    check: string;
-    badgePill: string;
-    price: string;
-    phaseDot: string;
-    phaseLine: string;
-    ring: string;
-    glow: string;
-  }
-> = {
-  sky: {
-    eyebrow: "text-sky-400",
-    check: "text-sky-400",
-    badgePill: "bg-sky-400 text-[#04121f] shadow-[0_10px_28px_-10px_rgba(56,189,248,0.85)]",
-    price: "text-sky-400",
-    phaseDot: "bg-sky-400",
-    phaseLine: "via-sky-400/40",
-    ring: "from-sky-400/40 via-sky-400/12 to-sky-400/0",
-    glow: "bg-sky-400/10",
-  },
-  cyan: {
-    eyebrow: "text-cyan-400",
-    check: "text-cyan-400",
-    badgePill: "bg-cyan-400 text-[#06121f] shadow-[0_10px_28px_-10px_rgba(34,211,238,0.8)]",
-    price: "text-cyan-400",
-    phaseDot: "bg-cyan-400",
-    phaseLine: "via-cyan-400/40",
-    ring: "from-cyan-400/50 via-cyan-400/16 to-cyan-400/0",
-    glow: "bg-cyan-400/10",
-  },
-  violet: {
-    eyebrow: "text-violet-400",
-    check: "text-violet-400",
-    badgePill: "bg-violet-400 text-[#15051f] shadow-[0_10px_28px_-10px_rgba(167,139,250,0.85)]",
-    price: "text-violet-400",
-    phaseDot: "bg-violet-400",
-    phaseLine: "via-violet-400/40",
-    ring: "from-violet-400/50 via-violet-400/16 to-violet-400/0",
-    glow: "bg-violet-400/10",
-  },
-};
 
 type PackageDetailViewProps = {
   detail: PackageDetail;
@@ -72,8 +32,17 @@ type PackageDetailViewProps = {
 
 export default function PackageDetailView({ detail }: PackageDetailViewProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const a = ACCENT[detail.accent];
   const pdfHref = `/assets/downloads/${detail.pdfBase}.pdf`;
+  const contactHref = `/contact?paket=${detail.slug}`;
+
+  // Sibling billing-period slugs for Pro / Ultra instant switching
+  const hasPeriodSwitch = detail.period !== null;
+  const launchSiblingSlug: PackageSlug | null = hasPeriodSwitch
+    ? detailSlug(detail.tierId, "launch")
+    : null;
+  const yearlySiblingSlug: PackageSlug | null = hasPeriodSwitch
+    ? detailSlug(detail.tierId, "yearly")
+    : null;
 
   useGSAP(
     () => {
@@ -84,7 +53,7 @@ export default function PackageDetailView({ detail }: PackageDetailViewProps) {
 
       gsap.from("[data-hero]", {
         opacity: 0,
-        y: 24,
+        y: 22,
         duration: 0.7,
         ease: "power3.out",
         stagger: 0.08,
@@ -94,37 +63,90 @@ export default function PackageDetailView({ detail }: PackageDetailViewProps) {
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.from(el, {
           opacity: 0,
-          y: 28,
+          y: 26,
           duration: 0.7,
           ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        });
+      });
+
+      // Scrubbed vertical spine fill matching Enigma IT's homepage Timeline
+      const spineTrack = rootRef.current?.querySelector(".dv-spine");
+      const spineFill = rootRef.current?.querySelector(".dv-spine-fill");
+      if (spineTrack && spineFill) {
+        gsap.fromTo(
+          spineFill,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: spineTrack,
+              start: "top 72%",
+              end: "bottom 65%",
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      gsap.utils.toArray<HTMLElement>("[data-phase]").forEach((el) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 22,
+          duration: 0.65,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 86%", once: true },
         });
       });
     },
     { scope: rootRef }
   );
 
+  const includedGridCols =
+    detail.included.length === 4
+      ? "md:grid-cols-2"
+      : detail.included.length >= 3
+        ? "md:grid-cols-3"
+        : "md:grid-cols-2";
+
   return (
-    // Own GSAP entrance system (hero stagger + section reveals) — `no-reveal`
-    // opts the subtree out of the site-wide word-by-word text controller, same
-    // contract the /dvision pricing page uses.
-    <div ref={rootRef} className="no-reveal">
+    // Own GSAP entrance system + RevealCard border traces — `no-reveal` opts
+    // the subtree out of the site-wide word-by-word controller.
+    <div ref={rootRef} className="no-reveal" data-dv-accent={detail.accent}>
       {/* Hero */}
-      <section className="site-gutter theme-section relative overflow-x-hidden pt-28 pb-14 transition-theme sm:pt-32 sm:pb-16">
+      <section className="site-gutter theme-section relative pt-28 pb-16 transition-theme sm:pt-32 sm:pb-20">
         <div className="section-heading-glow" aria-hidden />
         <div className="site-container relative z-10">
+          {/* Breadcrumb */}
+          <nav
+            data-hero
+            aria-label="Putanja"
+            className="mx-auto mb-8 flex max-w-3xl items-center justify-center gap-2 text-xs text-theme-muted"
+          >
+            <Link
+              href="/dvision"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-2.5 font-medium transition-colors hover:text-[var(--dv-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]"
+            >
+              <ArrowLeft aria-hidden className="h-3.5 w-3.5" />
+              <span>Cenovnik</span>
+            </Link>
+            <span aria-hidden className="opacity-40">
+              /
+            </span>
+            <span className="font-semibold text-theme-primary">{detail.name}</span>
+          </nav>
+
           <div className="mx-auto max-w-3xl text-center">
-            <div data-hero className="flex flex-wrap items-center justify-center gap-3">
-              <span className={cn("text-xs uppercase tracking-[0.5em]", a.eyebrow)}>
+            <div
+              data-hero
+              className="flex flex-wrap items-center justify-center gap-3"
+            >
+              <span className="text-xs font-semibold uppercase tracking-[0.45em] text-[var(--dv-accent)]">
                 {detail.eyebrow}
               </span>
               {detail.badge ? (
-                <span
-                  className={cn(
-                    "rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em]",
-                    a.badgePill
-                  )}
-                >
+                <span className="rounded-full bg-[var(--dv-accent)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--dv-accent-ink)] shadow-[0_10px_28px_-8px_var(--dv-accent-glow)]">
                   {detail.badge}
                 </span>
               ) : null}
@@ -133,82 +155,127 @@ export default function PackageDetailView({ detail }: PackageDetailViewProps) {
             <AutoTypingConsole
               as="h1"
               text={detail.name}
-              className="mt-5 text-center text-4xl md:text-5xl"
+              className="mt-5 text-center text-4xl text-balance md:text-5xl"
             />
 
             <p
               data-hero
-              className="mx-auto mt-4 max-w-xl text-lg leading-snug text-theme-muted md:text-xl"
+              className="mx-auto mt-5 max-w-2xl text-lg font-medium leading-snug text-theme-primary/90 md:text-xl"
             >
               {detail.tagline}
             </p>
 
             <p
               data-hero
-              className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-theme-muted md:text-lg"
+              className="mx-auto mt-3.5 max-w-2xl text-base leading-relaxed text-theme-muted"
             >
               {detail.summary}
             </p>
 
-            {/* Price snapshot — the two numbers that matter, same weight as the cards. */}
-            <div
-              data-hero
-              className="mx-auto mt-9 flex max-w-md items-stretch justify-center gap-4"
-            >
-              <div className="flex-1 rounded-2xl border border-theme theme-card-muted px-5 py-4 text-left transition-theme">
-                <div className="text-[11px] font-semibold uppercase tracking-[0.13em] text-theme-muted">
-                  Setup fee
-                </div>
-                <div className="mt-1 flex items-baseline gap-1">
+            {/* Instant 3-month ↔ Yearly switcher for Pro & Ultra */}
+            {hasPeriodSwitch && launchSiblingSlug && yearlySiblingSlug ? (
+              <div data-hero className="mt-8 flex justify-center">
+                <div
+                  role="navigation"
+                  aria-label="Period saradnje za ovaj paket"
+                  className="dv-toggle-shell transition-theme"
+                >
                   <span
+                    aria-hidden
+                    className="dv-toggle-thumb"
+                    style={{
+                      transform: `translateX(${detail.period === "yearly" ? 100 : 0}%)`,
+                    }}
+                  />
+                  <Link
+                    href={`/dvision/paket/${launchSiblingSlug}`}
+                    aria-current={detail.period === "launch" ? "page" : undefined}
                     className={cn(
-                      "text-3xl font-bold leading-none tracking-tight",
-                      a.price
+                      "relative z-10 flex min-h-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-full px-6 py-2.5 text-sm font-semibold transition-colors",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]",
+                      detail.period === "launch"
+                        ? "text-[var(--dv-accent)]"
+                        : "text-theme-muted hover:text-theme-primary"
                     )}
                   >
+                    3 meseca
+                  </Link>
+                  <Link
+                    href={`/dvision/paket/${yearlySiblingSlug}`}
+                    aria-current={detail.period === "yearly" ? "page" : undefined}
+                    className={cn(
+                      "relative z-10 flex min-h-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-full px-6 py-2.5 text-sm font-semibold transition-colors",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]",
+                      detail.period === "yearly"
+                        ? "text-[var(--dv-accent)]"
+                        : "text-theme-muted hover:text-theme-primary"
+                    )}
+                  >
+                    Godišnje
+                    <span
+                      aria-hidden
+                      className="discount-pop absolute -right-2 -top-2.5 z-20 rounded-full bg-[var(--dv-accent)] px-2 py-0.5 text-[10px] font-bold leading-none text-[var(--dv-accent-ink)] shadow-[0_6px_16px_-4px_var(--dv-accent-glow)]"
+                    >
+                      −{YEARLY_DISCOUNT_PERCENT}%
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            ) : null}
+
+            {/* Price snapshot — recessed Enigma IT telemetry panels */}
+            <div
+              data-hero
+              className="mx-auto mt-9 grid max-w-lg gap-4 sm:grid-cols-2"
+            >
+              <div className="relative overflow-hidden rounded-[14px] border border-theme theme-card px-5 py-4 text-left shadow-theme transition-theme">
+                <span aria-hidden className="ui-card-hairline" />
+                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-theme-muted">
+                  Setup fee
+                </div>
+                <div className="mt-2 flex items-baseline gap-1 tabular-nums">
+                  <span className="text-3xl font-bold leading-none tracking-tight text-[var(--dv-accent)]">
                     {formatEu(detail.oneTime)}
                   </span>
                   <span className="text-lg font-semibold text-theme-muted">€</span>
                 </div>
-                <div className="mt-1 text-[11px] text-theme-muted">jednokratno</div>
+                <div className="mt-1.5 text-[11px] text-theme-muted">
+                  jednokratno · 40/30/30
+                </div>
               </div>
 
               {detail.hasRetainer && detail.retainerMonthly ? (
-                <div className="flex-1 rounded-2xl border border-theme theme-card-muted px-5 py-4 text-left transition-theme">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.13em] text-theme-muted">
+                <div className="relative overflow-hidden rounded-[14px] border border-theme theme-card px-5 py-4 text-left shadow-theme transition-theme">
+                  <span aria-hidden className="ui-card-hairline" />
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-theme-muted">
                     Retainer
                   </div>
-                  <div className="mt-1 flex items-baseline gap-1">
-                    <span
-                      className={cn(
-                        "text-3xl font-bold leading-none tracking-tight",
-                        a.price
-                      )}
-                    >
+                  <div className="mt-2 flex items-baseline gap-1 tabular-nums">
+                    <span className="text-3xl font-bold leading-none tracking-tight text-[var(--dv-accent)]">
                       {formatEu(detail.retainerMonthly)}
                     </span>
                     <span className="text-lg font-semibold text-theme-muted">€</span>
                   </div>
-                  <div className="mt-1 text-[11px] text-theme-muted">
+                  <div className="mt-1.5 text-[11px] text-theme-muted">
                     / mesec{detail.period === "yearly" ? " · efektivno" : ""}
                   </div>
                   {detail.billedMonths ? (
-                    <div className="mt-1 text-[11px] text-theme-muted">
+                    <div className="mt-1 text-[11px] font-medium text-theme-primary/80">
                       plaća se odjednom · {detail.billedMonths}{" "}
                       {meseci(detail.billedMonths)}
                     </div>
                   ) : null}
                 </div>
               ) : (
-                <div className="flex flex-1 items-center rounded-2xl border border-theme theme-card-muted px-5 py-4 transition-theme">
+                <div className="relative flex items-center overflow-hidden rounded-[14px] border border-theme theme-card-muted px-5 py-4 text-left transition-theme">
                   <div>
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.13em] text-theme-muted">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-theme-muted">
                       Retainer
                     </div>
-                    <div className="mt-1 text-3xl font-bold leading-none tracking-tight text-theme-muted">
+                    <div className="mt-2 text-3xl font-bold leading-none tracking-tight text-theme-muted/60">
                       —
                     </div>
-                    <div className="mt-1 text-[11px] text-theme-muted">
+                    <div className="mt-1.5 text-[11px] text-theme-muted">
                       bez mesečne obaveze
                     </div>
                   </div>
@@ -221,27 +288,17 @@ export default function PackageDetailView({ detail }: PackageDetailViewProps) {
               data-hero
               className="mt-9 flex flex-wrap items-center justify-center gap-3"
             >
-              <CtaButton href="/contact" variant="primary" size="lg">
+              <CtaButton href={contactHref} variant="primary" size="lg">
                 Zakaži poziv
               </CtaButton>
               <a
                 href={pdfHref}
                 download
-                className="inline-flex items-center gap-2 rounded-full border border-theme px-6 py-3 text-sm font-semibold text-theme-primary transition-theme hover:border-cyan-400/50 hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-theme px-6 py-3 text-sm font-semibold text-theme-primary transition-colors hover:border-[var(--dv-accent-ring)] hover:text-[var(--dv-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <Download aria-hidden className="h-4 w-4" />
-                Preuzmi PDF
+                <span>Preuzmi PDF</span>
               </a>
-            </div>
-
-            <div data-hero className="mt-5">
-              <Link
-                href="/dvision"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-theme-muted transition-colors hover:text-theme-primary"
-              >
-                <ArrowLeft aria-hidden className="h-3.5 w-3.5" />
-                Nazad na cenovnik
-              </Link>
             </div>
           </div>
         </div>
@@ -251,107 +308,99 @@ export default function PackageDetailView({ detail }: PackageDetailViewProps) {
       <section className="site-gutter theme-section border-t border-theme py-20 transition-theme">
         <div className="site-container">
           <header data-reveal className="mx-auto max-w-2xl text-center">
-            <span className={cn("text-xs uppercase tracking-[0.5em]", a.eyebrow)}>
-              Sadržaj paketa
-            </span>
-            <h2 className="mt-4 text-2xl leading-snug text-theme-primary md:text-3xl">
+            <h2 className="text-2xl leading-snug text-balance text-theme-primary md:text-3xl">
               Šta je uključeno
             </h2>
             <p className="mt-3 text-base leading-relaxed text-theme-muted">
-              Sve što dobijaš u okviru paketa — jasno, bez skrivenih stavki.
+              Sve što dobijaš u okviru paketa — jasno podeljeno po celinama, bez skrivenih stavki.
             </p>
           </header>
 
-          <div
-            className={cn(
-              "mt-12 grid gap-6",
-              detail.included.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"
-            )}
-          >
-            {detail.included.map((group) => (
-              <div
-                data-reveal
+          <div className={cn("mt-12 grid gap-6", includedGridCols)}>
+            {detail.included.map((group, idx) => (
+              <RevealCard
+                as="article"
+                cursorGlow
                 key={group.title}
-                className="relative rounded-2xl border border-theme theme-card p-6 transition-theme"
+                className="flex h-full flex-col p-6"
               >
-                <div
-                  aria-hidden
-                  className={cn(
-                    "absolute -inset-px rounded-[17px] bg-gradient-to-b opacity-60",
-                    a.ring
-                  )}
-                />
-                <div className="relative">
+                <div className="flex items-center justify-between gap-3">
                   <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-theme-primary">
                     {group.title}
                   </h3>
-                  <ul className="mt-4 space-y-3">
-                    {group.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex gap-3 text-sm leading-relaxed text-theme-muted"
-                      >
-                        <Check
-                          aria-hidden
-                          className={cn("mt-0.5 h-4 w-4 shrink-0", a.check)}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <span
+                    aria-hidden
+                    className="font-mono text-xs font-semibold text-[var(--dv-accent)]"
+                  >
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
                 </div>
-              </div>
+                <ul className="mt-5 space-y-3 border-t border-theme/60 pt-4">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex gap-3 text-sm leading-relaxed text-theme-muted"
+                    >
+                      <Check
+                        aria-hidden
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--dv-accent)]"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </RevealCard>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Kako izgleda saradnja */}
+      {/* Kako izgleda saradnja — Enigma IT scrubbed spine */}
       <section className="site-gutter theme-section border-t border-theme py-20 transition-theme">
         <div className="site-container">
           <header data-reveal className="mx-auto max-w-2xl text-center">
-            <span className={cn("text-xs uppercase tracking-[0.5em]", a.eyebrow)}>
-              Tok saradnje
-            </span>
-            <h2 className="mt-4 text-2xl leading-snug text-theme-primary md:text-3xl">
+            <h2 className="text-2xl leading-snug text-balance text-theme-primary md:text-3xl">
               Kako izgleda saradnja
             </h2>
             <p className="mt-3 text-base leading-relaxed text-theme-muted">
-              Korak po korak — od prvog dana do growth faze.
+              Jasan redosled faza — znaš tačno šta isporučujemo i kada.
             </p>
           </header>
 
-          <ol data-reveal className="relative mx-auto mt-12 max-w-2xl space-y-8">
-            {/* connecting line */}
-            <span
-              aria-hidden
-              className={cn(
-                "absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b",
-                a.phaseLine,
-                "to-transparent"
-              )}
-            />
-            {detail.phases.map((phase) => (
-              <li key={`${phase.name}-${phase.window}`} className="relative pl-9">
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute left-0 top-1.5 h-3.5 w-3.5 rounded-full ring-4 ring-background",
-                    a.phaseDot
-                  )}
-                />
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="text-base font-bold text-theme-primary">{phase.name}</h3>
-                  <span
-                    className={cn(
-                      "text-[11px] font-semibold uppercase tracking-[0.12em]",
-                      a.eyebrow
-                    )}
-                  >
-                    {phase.window}
-                  </span>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-theme-muted">{phase.body}</p>
+          <ol className="relative mx-auto mt-14 max-w-2xl space-y-6">
+            {/* Scrubbed vertical rail */}
+            <div aria-hidden className="dv-spine">
+              <div className="dv-spine-fill" />
+            </div>
+
+            {detail.phases.map((phase, idx) => (
+              <li
+                key={`${phase.name}-${phase.window}`}
+                data-phase
+                className="relative pl-10 sm:pl-12"
+              >
+                <span aria-hidden className="dv-phase-node" />
+                <Card cursorGlow className="p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-baseline gap-2.5">
+                      <span
+                        aria-hidden
+                        className="font-mono text-xs font-semibold text-[var(--dv-accent)]"
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="text-base font-bold text-theme-primary">
+                        {phase.name}
+                      </h3>
+                    </div>
+                    <span className="rounded-full border border-[var(--dv-accent-ring)] bg-[var(--dv-accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--dv-accent)]">
+                      {phase.window}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-theme-muted">
+                    {phase.body}
+                  </p>
+                </Card>
               </li>
             ))}
           </ol>
@@ -361,38 +410,38 @@ export default function PackageDetailView({ detail }: PackageDetailViewProps) {
       {/* Cena */}
       <section className="site-gutter theme-section border-t border-theme py-20 transition-theme">
         <div className="site-container">
-          <div className="grid gap-10 md:grid-cols-[0.45fr_1fr]">
+          <div className="grid gap-10 md:grid-cols-[0.42fr_1fr]">
             <header data-reveal>
-              <span className={cn("text-xs uppercase tracking-[0.5em]", a.eyebrow)}>
-                Investicija
-              </span>
-              <h2 className="mt-4 text-2xl leading-snug text-theme-primary md:text-3xl">
+              <h2 className="text-2xl leading-snug text-balance text-theme-primary md:text-3xl">
                 Cena paketa
               </h2>
               <p className="mt-3 text-base leading-relaxed text-theme-muted">
-                Transparentan pregled — bez PDV-a, valute u EUR.
+                Transparentan obračun — sve cene su bez PDV-a, u EUR.
               </p>
               <a
                 href={pdfHref}
                 download
-                className="mt-6 inline-flex items-center gap-2 rounded-full border border-theme px-5 py-2.5 text-sm font-semibold text-theme-primary transition-theme hover:border-cyan-400/50 hover:text-cyan-400"
+                className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-theme px-5 py-2.5 text-sm font-semibold text-theme-primary transition-colors hover:border-[var(--dv-accent-ring)] hover:text-[var(--dv-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]"
               >
                 <Download aria-hidden className="h-4 w-4" />
-                Preuzmi PDF
+                <span>Preuzmi PDF ponudu</span>
               </a>
             </header>
 
-            <dl data-reveal className="space-y-4">
+            <dl data-reveal className="space-y-3.5">
               {detail.pricingLines.map((line) => (
                 <div
                   key={line.label}
                   className={cn(
-                    "flex items-baseline justify-between gap-4 rounded-2xl border px-5 py-4 transition-theme",
+                    "relative flex items-baseline justify-between gap-4 overflow-hidden rounded-[14px] border px-5 py-4 transition-theme",
                     line.highlight
-                      ? "border-theme theme-card"
-                      : "border-transparent"
+                      ? "border-[var(--dv-accent-ring)] theme-card shadow-theme"
+                      : "border-theme/60 theme-card-muted"
                   )}
                 >
+                  {line.highlight ? (
+                    <span aria-hidden className="ui-card-hairline" />
+                  ) : null}
                   <dt
                     className={cn(
                       "text-sm",
@@ -410,9 +459,9 @@ export default function PackageDetailView({ detail }: PackageDetailViewProps) {
                   </dt>
                   <dd
                     className={cn(
-                      "whitespace-nowrap font-bold tracking-tight",
+                      "whitespace-nowrap font-bold tracking-tight tabular-nums",
                       line.highlight
-                        ? cn("text-2xl", a.price)
+                        ? "text-2xl text-[var(--dv-accent)]"
                         : "text-base text-theme-primary"
                     )}
                   >
@@ -429,39 +478,44 @@ export default function PackageDetailView({ detail }: PackageDetailViewProps) {
       <section className="site-gutter theme-section border-t border-theme py-20 transition-theme">
         <div className="site-container">
           <header data-reveal className="mx-auto max-w-2xl text-center">
-            <span className={cn("text-xs uppercase tracking-[0.5em]", a.eyebrow)}>
-              Nameštenje
-            </span>
-            <h2 className="mt-4 text-2xl leading-snug text-theme-primary md:text-3xl">
+            <h2 className="text-2xl leading-snug text-balance text-theme-primary md:text-3xl">
               Za koga je ovaj paket
             </h2>
           </header>
           <ul
             data-reveal
-            className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-3"
+            className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-3"
           >
-            {detail.idealFor.map((item) => (
-              <li
-                key={item}
-                className="rounded-2xl border border-theme theme-card-muted p-5 text-sm leading-relaxed text-theme-muted transition-theme"
-              >
-                <Check
-                  aria-hidden
-                  className={cn("mb-3 h-5 w-5", a.check)}
-                />
-                {item}
+            {detail.idealFor.map((item, idx) => (
+              <li key={item} className="h-full">
+                <Card cursorGlow className="flex h-full flex-col gap-3.5 p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--dv-accent-soft)] text-[var(--dv-accent)]">
+                      <Check aria-hidden className="h-4 w-4 stroke-[2.4]" />
+                    </span>
+                    <span
+                      aria-hidden
+                      className="font-mono text-xs font-semibold text-theme-muted/60"
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-theme-muted">
+                    {item}
+                  </p>
+                </Card>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Closing CTA */}
-      <section className="site-gutter theme-section relative overflow-x-hidden border-t border-theme py-24 transition-theme">
+      {/* Closing CTA + Sibling package switcher */}
+      <section className="site-gutter theme-section relative border-t border-theme py-24 transition-theme">
         <div className="section-heading-glow" aria-hidden />
         <div className="site-container relative z-10">
           <div data-reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl leading-tight text-theme-primary md:text-4xl">
+            <h2 className="text-3xl leading-tight text-balance text-theme-primary md:text-4xl">
               {detail.name} — sledeći korak?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-theme-muted md:text-lg">
@@ -469,26 +523,65 @@ export default function PackageDetailView({ detail }: PackageDetailViewProps) {
               procenjujemo obim i prilagođavamo ponudu tvom kapacitetu.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <CtaButton href="/contact" variant="primary" size="lg">
+              <CtaButton href={contactHref} variant="primary" size="lg">
                 Zakaži poziv
               </CtaButton>
               <a
                 href={pdfHref}
                 download
-                className="inline-flex items-center gap-2 rounded-full border border-theme px-6 py-3 text-sm font-semibold text-theme-primary transition-theme hover:border-cyan-400/50 hover:text-cyan-400"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-theme px-6 py-3 text-sm font-semibold text-theme-primary transition-colors hover:border-[var(--dv-accent-ring)] hover:text-[var(--dv-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <Download aria-hidden className="h-4 w-4" />
-                Preuzmi PDF
+                <span>Preuzmi PDF</span>
               </a>
             </div>
-            <div className="mt-5">
-              <Link
-                href="/dvision"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-theme-muted transition-colors hover:text-theme-primary"
-              >
-                <ArrowLeft aria-hidden className="h-3.5 w-3.5" />
-                Uporedi sve planove
-              </Link>
+
+            {/* Quick switcher to compare sibling packages */}
+            <div className="mt-12 border-t border-theme/70 pt-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-theme-muted">
+                Pogledaj i ostale planove
+              </p>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                {TIERS.map((tier) => {
+                  const targetSlug = detailSlug(
+                    tier.id,
+                    detail.period ?? "launch"
+                  );
+                  const isCurrentTier = tier.id === detail.tierId;
+                  return (
+                    <Link
+                      key={tier.id}
+                      href={`/dvision/paket/${targetSlug}`}
+                      data-dv-accent={tier.accent}
+                      aria-current={isCurrentTier ? "true" : undefined}
+                      className={cn(
+                        "inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]",
+                        isCurrentTier
+                          ? "border-[var(--dv-accent-ring)] bg-[var(--dv-accent-soft)] text-[var(--dv-accent)]"
+                          : "border-theme theme-card-muted text-theme-muted hover:border-[var(--dv-accent-ring)] hover:text-theme-primary"
+                      )}
+                    >
+                      <span>{tier.name}</span>
+                      <span className="tabular-nums opacity-75">
+                        {formatEu(tier.oneTime)} €
+                      </span>
+                      {!isCurrentTier ? (
+                        <ArrowRight aria-hidden className="h-3 w-3" />
+                      ) : null}
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="mt-5">
+                <Link
+                  href="/dvision"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-theme-muted transition-colors hover:text-theme-primary"
+                >
+                  <ArrowLeft aria-hidden className="h-3.5 w-3.5" />
+                  <span>Uporedi sve planove u tabeli</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>

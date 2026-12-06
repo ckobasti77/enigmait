@@ -65,8 +65,8 @@ export const englishToSerbianEntries = [
   ],
   ["See our work", "Pogledaj radove"],
   [
-    "Enigma Digital mark drawn as one continuous line",
-    "Enigma Digital znak iscrtan jednom neprekinutom linijom",
+    "Enigma IT mark drawn as one continuous line",
+    "Enigma IT znak iscrtan jednom neprekinutom linijom",
   ],
   ["Client retention", "Zadržavanje klijenata"],
   ["Obsess clients with your brand", "Neka se klijenti vežu za vaš brend"],
@@ -544,7 +544,7 @@ export const englishToSerbianEntries = [
 
   // Legal and brand pages
   ["Privacy Policy", "Politika privatnosti"],
-  ["How Enigma Digital safeguards your data while shipping outcomes", "Kako Enigma Digital štiti vaše podatke dok isporučuje rezultate"],
+  ["How Enigma IT safeguards your data while shipping outcomes", "Kako Enigma IT štiti vaše podatke dok isporučuje rezultate"],
   [
     "This Privacy Policy explains what data we collect, why we collect it, and how we protect the individuals and teams who trust us with their projects. It applies to our website, client engagements, and related communications.",
     "Ova Politika privatnosti objašnjava koje podatke prikupljamo, zašto ih prikupljamo i kako štitimo pojedince i timove koji nam poveravaju projekte. Važi za naš sajt, klijentske angažmane i povezanu komunikaciju.",
@@ -562,7 +562,7 @@ export const englishToSerbianEntries = [
   ["Cookies & Analytics", "Kolačići i analitika"],
   ["Updates to This Policy", "Izmene ove politike"],
   ["Terms of Service", "Uslovi korišćenja"],
-  ["The rules of engagement for building with Enigma Digital", "Pravila saradnje za rad sa Enigma Digital timom"],
+  ["The rules of engagement for building with Enigma IT", "Pravila saradnje za rad sa Enigma IT timom"],
   [
     "These Terms describe how we partner with product teams, how fees are handled, and the rights and responsibilities each party retains. They apply to every engagement unless superseded by a signed agreement.",
     "Ovi Uslovi opisuju kako sarađujemo sa product timovima, kako se regulišu naknade i koja prava i obaveze svaka strana zadržava. Važe za svaki angažman osim ako ih ne zameni potpisani ugovor.",
@@ -579,10 +579,10 @@ export const englishToSerbianEntries = [
   ["Questions about these Terms? Reach out to us at", "Imate pitanja o ovim Uslovima? Pišite nam na"],
   ["or call", "ili pozovite"],
   ["Brand Guidelines", "Smernice brenda"],
-  ["Keeping Enigma Digital's story consistent across every touchpoint", "Održavanje priče Enigma Digital brenda doslednom na svakoj tački kontakta"],
+  ["Keeping Enigma IT's story consistent across every touchpoint", "Održavanje priče Enigma IT brenda doslednom na svakoj tački kontakta"],
   [
-    "These guidelines help teammates, partners, and collaborators communicate the Enigma Digital brand with clarity and confidence. Use them as a guardrail anytime you create copy, visuals, or experiences on our behalf.",
-    "Ove smernice pomažu članovima tima, partnerima i saradnicima da komuniciraju Enigma Digital brend jasno i samouvereno. Koristite ih kao okvir kada u naše ime kreirate copy, vizuale ili iskustva.",
+    "These guidelines help teammates, partners, and collaborators communicate the Enigma IT brand with clarity and confidence. Use them as a guardrail anytime you create copy, visuals, or experiences on our behalf.",
+    "Ove smernice pomažu članovima tima, partnerima i saradnicima da komuniciraju Enigma IT brend jasno i samouvereno. Koristite ih kao okvir kada u naše ime kreirate copy, vizuale ili iskustva.",
   ],
   ["Core Narrative", "Osnovni narativ"],
   ["Voice & Tone", "Glas i ton"],
@@ -1508,26 +1508,26 @@ export const englishToSerbianEntries = [
   ["We share information with trusted partners who help us deliver services, such as hosting providers, productivity tools, analytics platforms, or subcontractors. All partners are bound by confidentiality and data protection obligations. We may also disclose information when required by law or to protect our legal rights.", "Informacije delimo sa pouzdanim partnerima koji nam pomažu u isporuci usluga, kao što su hosting provajderi, alati za produktivnost, analitičke platforme ili podizvođači. Svi partneri su obavezani poverljivošću i zaštitom podataka. Informacije možemo otkriti i kada to zakon zahteva ili radi zaštite naših pravnih interesa."],
   ["Project files, communications, and billing records are retained only for as long as needed to fulfill our obligations and meet legal or tax requirements. When retention is no longer necessary, we securely delete or anonymise the data.", "Projektne fajlove, komunikaciju i evidenciju naplate čuvamo samo onoliko dugo koliko je potrebno za ispunjenje obaveza i zakonskih ili poreskih zahteva. Kada čuvanje više nije potrebno, podatke bezbedno brišemo ili anonimizujemo."],
   ["We implement administrative, technical, and physical safeguards appropriate to the sensitivity of the data. This includes access controls, encrypted collaboration tools, and regular reviews of our security practices.", "Sprovodimo administrativne, tehničke i fizičke zaštitne mere primerene osetljivosti podataka. To uključuje kontrole pristupa, šifrovane alate za saradnju i redovne preglede bezbednosnih praksi."],
-  ["Enigma Digital operates remotely and may process data outside your home region. Where data crosses borders, we ensure appropriate safeguards are in place, such as standard contractual clauses or equivalent protections.", "Enigma Digital radi na daljinu i može obrađivati podatke izvan vašeg matičnog regiona. Kada podaci prelaze granice, obezbeđujemo odgovarajuće zaštitne mere, poput standardnih ugovornih klauzula ili ekvivalentnih mehanizama."],
+  ["Enigma IT operates remotely and may process data outside your home region. Where data crosses borders, we ensure appropriate safeguards are in place, such as standard contractual clauses or equivalent protections.", "Enigma IT radi na daljinu i može obrađivati podatke izvan vašeg matičnog regiona. Kada podaci prelaze granice, obezbeđujemo odgovarajuće zaštitne mere, poput standardnih ugovornih klauzula ili ekvivalentnih mehanizama."],
   ["Depending on your location, you may have rights to access, correct, delete, or restrict the processing of your data, as well as the right to data portability and to object to certain processing. To exercise these rights, contact us using the details below and we will respond promptly.", "U zavisnosti od vaše lokacije, možete imati pravo na pristup, ispravku, brisanje ili ograničenje obrade podataka, kao i pravo na prenosivost podataka i prigovor na određenu obradu. Za ostvarivanje prava kontaktirajte nas putem podataka ispod i odgovorićemo brzo."],
   ["Our website may use cookies, local storage, or similar technologies to remember preferences and understand site usage. You can control cookies through your browser settings. Client projects will have their own analytics configurations defined in the relevant agreements.", "Naš sajt može koristiti kolačiće, lokalno skladište ili slične tehnologije za pamćenje podešavanja i razumevanje korišćenja sajta. Kolačiće možete kontrolisati kroz podešavanja pregledača. Klijentski projekti imaju sopstvene analitičke konfiguracije definisane relevantnim ugovorima."],
   ["We may revise this Privacy Policy from time to time. The Last updated date reflects the most recent changes. Continued use of our services after updates constitutes acceptance of the revised policy.", "Ovu Politiku privatnosti možemo povremeno izmeniti. Datum Poslednje ažuriranje odražava najnovije izmene. Nastavak korišćenja naših usluga nakon izmena predstavlja prihvatanje revidirane politike."],
   ["Need more detail or want to exercise your data rights? Email", "Treba vam više detalja ili želite da ostvarite svoja prava nad podacima? Pišite na"],
   ["We'll respond as quickly as possible.", "Odgovorićemo što je brže moguće."],
-  ["You must be at least 18 years old and authorized to enter into a binding agreement to use our Services. By continuing to work with Enigma Digital you confirm you meet these requirements.", "Morate imati najmanje 18 godina i biti ovlašćeni da zaključite obavezujući ugovor za korišćenje naših Usluga. Nastavkom saradnje sa Enigma Digital potvrđujete da ispunjavate ove uslove."],
+  ["You must be at least 18 years old and authorized to enter into a binding agreement to use our Services. By continuing to work with Enigma IT you confirm you meet these requirements.", "Morate imati najmanje 18 godina i biti ovlašćeni da zaključite obavezujući ugovor za korišćenje naših Usluga. Nastavkom saradnje sa Enigma IT potvrđujete da ispunjavate ove uslove."],
   ["We deliver strategy, design, engineering, and related consulting engagements. Specific deliverables, schedules, and fees are defined in the applicable statement of work or service agreement. If a conflict exists, the project agreement governs.", "Isporučujemo strategiju, dizajn, inženjering i povezane konsultantske angažmane. Konkretne isporuke, rokovi i naknade definišu se u odgovarajućem statement of work dokumentu ili ugovoru o uslugama. Ako postoji konflikt, važi projektni ugovor."],
   ["Invoices follow the schedule outlined in the project agreement and are payable within the stated terms. Late invoices may incur a 1.5% monthly finance charge or the maximum permitted by law, and can result in suspension of Services.", "Fakture prate raspored naveden u projektnom ugovoru i plaćaju se u dogovorenim rokovima. Kašnjenje u plaćanju može nositi mesečnu finansijsku naknadu od 1,5% ili maksimalno dozvoljenu zakonom, i može dovesti do obustave Usluga."],
   ["Provide timely feedback, approvals, assets, and subject matter expertise. Ensure that any materials you supply do not infringe third-party rights. Delays in reviews or approvals may impact agreed timelines.", "Obezbedite pravovremene povratne informacije, odobrenja, materijale i stručnost iz domena. Osigurajte da materijali koje dostavite ne krše prava trećih strana. Kašnjenja u pregledima ili odobrenjima mogu uticati na dogovorene rokove."],
-  ["You retain ownership of materials you provide. Upon full payment you own the specific deliverables created for you, while Enigma Digital retains rights to pre-existing tools, frameworks, and know-how. Non-confidential work may be showcased in our portfolio unless otherwise agreed.", "Zadržavate vlasništvo nad materijalima koje dostavite. Nakon potpune uplate posedujete konkretne isporuke kreirane za vas, dok Enigma Digital zadržava prava na prethodno postojeće alate, framework-e i know-how. Nepoverljiv rad može biti prikazan u našem portfoliju osim ako nije drugačije dogovoreno."],
+  ["You retain ownership of materials you provide. Upon full payment you own the specific deliverables created for you, while Enigma IT retains rights to pre-existing tools, frameworks, and know-how. Non-confidential work may be showcased in our portfolio unless otherwise agreed.", "Zadržavate vlasništvo nad materijalima koje dostavite. Nakon potpune uplate posedujete konkretne isporuke kreirane za vas, dok Enigma IT zadržava prava na prethodno postojeće alate, framework-e i know-how. Nepoverljiv rad može biti prikazan u našem portfoliju osim ako nije drugačije dogovoreno."],
   ["Each party agrees to protect the other's confidential information and to use it solely for performing the Services. If personal data is involved, it will be handled according to our Privacy Policy and the applicable agreement.", "Svaka strana se obavezuje da štiti poverljive informacije druge strane i koristi ih isključivo za izvršenje Usluga. Ako su uključeni lični podaci, obrađuju se prema našoj Politici privatnosti i važećem ugovoru."],
   ["Services are provided as is. We disclaim all implied warranties to the fullest extent permitted by law and do not guarantee specific outcomes. Our aggregate liability will not exceed the fees paid for the engagement giving rise to the claim.", "Usluge se pružaju u viđenom stanju. Odričemo se svih podrazumevanih garancija u najvećoj meri dozvoljenoj zakonom i ne garantujemo konkretne ishode. Naša ukupna odgovornost neće premašiti naknade plaćene za angažman iz kog proističe zahtev."],
   ["Either party may terminate for material breach with 14 days' written notice if the breach is not cured. You remain responsible for fees incurred up to the termination date. Sections relating to confidentiality, IP, fees, and liability survive termination.", "Svaka strana može raskinuti ugovor zbog bitnog kršenja uz pisano obaveštenje od 14 dana ako kršenje nije otklonjeno. Ostajete odgovorni za naknade nastale do datuma raskida. Odredbe o poverljivosti, intelektualnoj svojini, naknadama i odgovornosti ostaju na snazi nakon raskida."],
   ["These Terms, and any disputes arising out of the Services, are governed by the laws of England and Wales. The courts of England and Wales have exclusive jurisdiction, after both parties attempt good-faith resolution.", "Ovi Uslovi i svi sporovi koji proisteknu iz Usluga regulisani su zakonima Engleske i Velsa. Sudovi Engleske i Velsa imaju isključivu nadležnost nakon što obe strane pokušaju rešavanje u dobroj veri."],
-  ["Enigma Digital exists to help ambitious teams turn complex growth goals into measurable product wins. Our language should signal partnership, momentum, and accountability - less agency fluff, more engineered outcomes.", "Enigma Digital postoji da ambicioznim timovima pomogne da složene ciljeve rasta pretvore u merljive product pobede. Naš jezik treba da signalizira partnerstvo, zamah i odgovornost - manje agencijskog ukrasa, više inženjerski oblikovanih ishoda."],
+  ["Enigma IT exists to help ambitious teams turn complex growth goals into measurable product wins. Our language should signal partnership, momentum, and accountability - less agency fluff, more engineered outcomes.", "Enigma IT postoji da ambicioznim timovima pomogne da složene ciljeve rasta pretvore u merljive product pobede. Naš jezik treba da signalizira partnerstvo, zamah i odgovornost - manje agencijskog ukrasa, više inženjerski oblikovanih ishoda."],
   ["Speak with confident warmth. We combine senior product expertise with an embedded, join-the-trenches mindset. Keep sentences sharp, avoid jargon where plain language works, and back claims with results whenever possible.", "Govorite sa samouverenom toplinom. Spajamo senior product ekspertizu sa embedded, join-the-trenches mentalitetom. Rečenice neka budu jasne, izbegavajte žargon kada običan jezik radi bolje i tvrdnje potkrepite rezultatima kad god je moguće."],
   ["Use the supplied primary logomark on light or neutral backgrounds. Minimum clear space equals the height of the E in Enigma. For dark surfaces, deploy the reversed version. Never stretch, rotate, or recolor the mark.", "Koristite dostavljeni primarni logomark na svetlim ili neutralnim pozadinama. Minimalan clear space jednak je visini slova E u Enigma. Za tamne površine koristite obrnutu verziju. Nikada ne razvlačite, rotirajte ili prebojavajte znak."],
   ["Lean on the core palette already defined in Tailwind: cyan accents, deep slate backgrounds, and white surfaces. Accent tones are strategic, not decorative - use them to highlight interaction, metrics, or proof points.", "Oslonite se na osnovnu paletu već definisanu u Tailwind-u: cijan akcente, duboke slate pozadine i bele površine. Akcentne boje su strateške, ne dekorativne - koristite ih za isticanje interakcija, metrika ili dokaza."],
-  ["Headlines use the custom Aeonik stack, with uppercase tracking optional. Supporting copy stays in Aeonik regular or light with generous leading. Limit Deltha or Broken Console treatments to hero moments and motion content.", "Naslovi koriste prilagođeni Aeonik stack, uz opcioni uppercase tracking. Prateći copy ostaje u Aeonik regular ili light varijanti sa prostranim leading-om. Deltha i Broken Console koristite samo za hero momente i motion sadržaj."],
+  ["Headlines (h1 and h2) use Microgramma D Extended Bold, an extended display face that carries its own width, so it needs open tracking and generous leading. Supporting copy stays in Aeonik regular or light with generous leading. Use Broken Console for kickers and labels, small and in capitals.", "Naslovi (h1 i h2) koriste Microgramma D Extended Bold, prošireni display font koji nosi sopstvenu širinu, pa mu treba otvoreno razmicanje slova i prostran leading. Prateći copy ostaje u Aeonik regular ili light varijanti sa prostranim leading-om. Broken Console koristite za kickere i oznake, sitan i velikim slovima."],
   ["Visuals should reinforce momentum: gradient glows, product mockups, 3D laptop rigs, or case-study artifacts. Motion is purposeful: hover lifts, timeline reveals, and subtle parallax that underline conversion moments.", "Vizuali treba da pojačaju zamah: gradient glow efekti, product mockup-i, 3D laptop scene ili case-study artefakti. Motion je svrhovit: hover lift, timeline reveal i suptilan parallax koji naglašavaju trenutke konverzije."],
   ["Always frame outcomes first, then walk through challenge, approach, and measurable impact. Include metrics, timelines, and tools to show rigor. Keep artifacts anonymized unless approvals are on file.", "Uvek prvo postavite ishode, zatim prođite kroz izazov, pristup i merljiv uticaj. Uključite metrike, rokove i alate da pokažete rigoroznost. Artefakte držite anonimizovanim osim ako postoje odobrenja."],
   ["Lead with product impact and build-smarter narratives. Use a question or stat up top, drop a key takeaway, then invite readers to dive deeper or start a conversation. CTA language mirrors the site: Start a project, See how we deliver.", "Počnite product uticajem i build-smarter narativima. Na vrh stavite pitanje ili statistiku, izdvojte ključni zaključak, zatim pozovite čitaoce da istraže dublje ili započnu razgovor. CTA jezik prati sajt: Pokreni projekat, Pogledajte kako isporučujemo."],
@@ -1573,7 +1573,7 @@ export const englishToSerbianEntries = [
   ["Retailers face challenges bridging offline and online customer experiences. True success comes from hybrid solutions that blend both worlds.", "Maloprodaja mora da poveže offline i online korisnička iskustva. Pravi uspeh dolazi iz hibridnih rešenja koja prirodno spajaju oba sveta."],
   ["Monetizing customer access", "Monetizacija korisničke pažnje"],
   ["Capturing customer attention is no longer enough - brands must monetize effectively through engagement, retention, and loyalty programs.", "Privući pažnju korisnika više nije dovoljno - brendovi moraju efikasno da monetizuju angažovanje, zadržavanje i programe lojalnosti."],
-  ["Enigma Digital logotype", "Enigma Digital logotip"],
+  ["Enigma IT logotype", "Enigma IT logotip"],
   ["Client logos", "Logotipi klijenata"],
   ["Share product goals, tech stack, timelines, or anything that helps us prepare.", "Podelite proizvodne ciljeve, tehnološki okvir, rokove ili bilo šta što nam pomaže da se pripremimo."],
 
@@ -1643,20 +1643,20 @@ const translateDynamicPattern = (value: string, locale: Locale) => {
   const normalized = normalizeText(value);
 
   if (locale === "sr") {
-    const copyright = normalized.match(/^© (\d{4}) Enigma Digital\. All rights reserved\.$/);
+    const copyright = normalized.match(/^© (\d{4}) Enigma IT\. All rights reserved\.$/);
     if (copyright) {
       return preserveOuterWhitespace(
         value,
-        `© ${copyright[1]} Enigma Digital. Sva prava zadržana.`
+        `© ${copyright[1]} Enigma IT. Sva prava zadržana.`
       );
     }
   }
 
-  const srCopyright = normalized.match(/^© (\d{4}) Enigma Digital\. Sva prava zadržana\.$/);
+  const srCopyright = normalized.match(/^© (\d{4}) Enigma IT\. Sva prava zadržana\.$/);
   if (locale === "en" && srCopyright) {
     return preserveOuterWhitespace(
       value,
-      `© ${srCopyright[1]} Enigma Digital. All rights reserved.`
+      `© ${srCopyright[1]} Enigma IT. All rights reserved.`
     );
   }
 

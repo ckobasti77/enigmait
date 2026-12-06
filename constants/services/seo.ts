@@ -1,4 +1,4 @@
-import { buildOpenGraph } from "@/constants/site";
+import { SITE_NAME, buildOpenGraph, withSiteName } from "@/constants/site";
 import type { Metadata } from "next";
 
 import { disciplines, type DisciplineKey } from "@/constants/disciplines";
@@ -22,7 +22,7 @@ export function buildServiceMetadata(slug: DisciplineKey): Metadata {
     // Kroz buildOpenGraph, ne ručno: ručno napisan openGraph blok ZAMENJUJE
     // roditeljski i tiho gubi `images`, pa stranica ostane bez og:image.
     openGraph: buildOpenGraph({
-      title: content.seo.title,
+      title: withSiteName(content.seo.title),
       description: content.seo.description,
       url,
     }),
@@ -49,7 +49,7 @@ export function buildServiceJsonLd(slug: DisciplineKey): string {
         name: disciplines[slug].title,
         description: content.seo.description,
         serviceType: disciplines[slug].title,
-        provider: { "@type": "Organization", name: "Enigma Digital" },
+        provider: { "@type": "Organization", name: SITE_NAME },
         url,
       },
       {

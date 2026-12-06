@@ -224,7 +224,7 @@ const Navbar = () => {
           <Link
             href="/"
             className="relative z-10 inline-flex w-[112px] min-w-0 items-center justify-self-start gap-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 max-[359px]:w-auto sm:w-[160px] sm:gap-2.5 lg:w-[224px] xl:w-[244px]"
-            aria-label="Enigma Digital — početna"
+            aria-label="Enigma IT — početna"
           >
             <NavbarCubeMark className="z-10" />
             <span

@@ -13,7 +13,7 @@ export default function TermsOfService() {
               Uslovi korišćenja
             </span>
             <h1 className="font-aeonik text-4xl font-medium leading-tight md:text-5xl">
-              Pravila saradnje za rad sa Enigma Digital timom
+              Pravila saradnje za rad sa Enigma IT timom
             </h1>
             <p className="max-w-2xl text-base leading-relaxed text-theme-muted">
               Ovi Uslovi opisuju kako sarađujemo sa product timovima, kako se regulišu naknade i koja prava i obaveze svaka strana zadržava. Važe za svaki angažman osim ako ih ne zameni potpisani ugovor.

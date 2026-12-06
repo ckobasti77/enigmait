@@ -1,4 +1,4 @@
-import { OG_IMAGE } from "@/constants/site";
+import { OG_IMAGE, SITE_NAME, withSiteName } from "@/constants/site";
 import type { Metadata } from "next";
 
 import AutoTypingConsole from "@/components/ui/auto-typing-console";
@@ -7,17 +7,18 @@ import ProjectShowcase from "@/components/sections/projects";
 import { projects } from "@/constants/projects";
 
 export const metadata: Metadata = {
-  title: "Projekti — Enigma Digital",
+  title: "Projekti",
   description:
     "Sajtovi i web-shopovi koje smo izradili: frizerski salon, turistička agencija, e-commerce, građevina, video nadzor i digitalni marketing.",
   alternates: {
     canonical: "/projects",
   },
   openGraph: {
-    title: "Projekti — Enigma Digital",
+    title: withSiteName("Projekti"),
     description:
       "Sajtovi i web-shopovi koje smo izradili: frizerski salon, turistička agencija, e-commerce, građevina, video nadzor i digitalni marketing.",
     type: "website",
+    siteName: SITE_NAME,
     locale: "sr_RS",
     url: "/projects",
     // Next metadata ne spaja duboko: bez ovoga stranica ostaje bez og:image.
@@ -61,7 +62,7 @@ const proofs = [
 const ITEM_LIST_JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Projekti — Enigma Digital",
+  name: "Projekti — Enigma IT",
   numberOfItems: projects.length,
   itemListElement: projects.map((project, position) => ({
     "@type": "ListItem",

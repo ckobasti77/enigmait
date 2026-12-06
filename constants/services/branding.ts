@@ -208,7 +208,7 @@ export const branding: ServicePageContent = {
   },
 
   seo: {
-    title: "Brending i vizuelni identitet — Enigma Digital",
+    title: "Brending i vizuelni identitet",
     description:
       "Pozicioniranje, vizuelni sistemi i glas brenda koji rade na webu, u aplikaciji i na prezentaciji. Brend sprint od četiri nedelje.",
   },

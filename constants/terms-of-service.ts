@@ -1,7 +1,7 @@
 export const termsOfService = [
   {
     title: "Podobnost",
-    body: "Morate imati najmanje 18 godina i biti ovlašćeni da zaključite obavezujući ugovor za korišćenje naših Usluga. Nastavkom saradnje sa Enigma Digital potvrđujete da ispunjavate ove uslove.",
+    body: "Morate imati najmanje 18 godina i biti ovlašćeni da zaključite obavezujući ugovor za korišćenje naših Usluga. Nastavkom saradnje sa Enigma IT potvrđujete da ispunjavate ove uslove.",
   },
   {
     title: "Opseg usluga",
@@ -17,7 +17,7 @@ export const termsOfService = [
   },
   {
     title: "Intelektualna svojina",
-    body: "Zadržavate vlasništvo nad materijalima koje dostavite. Nakon potpune uplate posedujete konkretne isporuke kreirane za vas, dok Enigma Digital zadržava prava na prethodno postojeće alate, framework-e i know-how. Nepoverljiv rad može biti prikazan u našem portfoliju osim ako nije drugačije dogovoreno.",
+    body: "Zadržavate vlasništvo nad materijalima koje dostavite. Nakon potpune uplate posedujete konkretne isporuke kreirane za vas, dok Enigma IT zadržava prava na prethodno postojeće alate, framework-e i know-how. Nepoverljiv rad može biti prikazan u našem portfoliju osim ako nije drugačije dogovoreno.",
   },
   {
     title: "Poverljivost i podaci",

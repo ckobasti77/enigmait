@@ -1,17 +1,18 @@
-import { OG_IMAGE } from "@/constants/site";
+import { OG_IMAGE, SITE_NAME, withSiteName } from "@/constants/site";
 import type { Metadata } from "next";
 import BrandGuidelines from "./_components/BrandGuidelines";
 
 export const metadata: Metadata = {
-  title: "Brend smernice — Enigma Digital",
-  description: "Zvanične smernice i vizuelni identitet Enigma Digital brenda.",
+  title: "Brend smernice",
+  description: "Zvanične smernice i vizuelni identitet Enigma IT brenda.",
   alternates: {
     canonical: "/brand",
   },
   openGraph: {
-    title: "Brend smernice — Enigma Digital",
-    description: "Zvanične smernice i vizuelni identitet Enigma Digital brenda.",
+    title: withSiteName("Brend smernice"),
+    description: "Zvanične smernice i vizuelni identitet Enigma IT brenda.",
     type: "website",
+    siteName: SITE_NAME,
     locale: "sr_RS",
     url: "/brand",
     // Next metadata ne spaja duboko: bez ovoga stranica ostaje bez og:image.

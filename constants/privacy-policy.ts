@@ -25,7 +25,7 @@ export const privacyPolicy = [
   },
   {
     title: "Međunarodni prenosi",
-    body: "Enigma Digital radi na daljinu i može obrađivati podatke izvan vašeg matičnog regiona. Kada podaci prelaze granice, obezbeđujemo odgovarajuće zaštitne mere, poput standardnih ugovornih klauzula ili ekvivalentnih mehanizama.",
+    body: "Enigma IT radi na daljinu i može obrađivati podatke izvan vašeg matičnog regiona. Kada podaci prelaze granice, obezbeđujemo odgovarajuće zaštitne mere, poput standardnih ugovornih klauzula ili ekvivalentnih mehanizama.",
   },
   {
     title: "Vaša prava",

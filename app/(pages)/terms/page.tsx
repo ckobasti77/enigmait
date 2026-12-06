@@ -1,19 +1,20 @@
-import { OG_IMAGE } from "@/constants/site";
+import { OG_IMAGE, SITE_NAME, withSiteName } from "@/constants/site";
 import type { Metadata } from "next";
 import TermsOfService from "./_components/TermsOfService";
 
 export const metadata: Metadata = {
-  title: "Uslovi korišćenja — Enigma Digital",
+  title: "Uslovi korišćenja",
   description:
-    "Pravila i uslovi pod kojima koristite sajt i digitalne usluge Enigma Digital.",
+    "Pravila i uslovi pod kojima koristite sajt i digitalne usluge Enigma IT.",
   alternates: {
     canonical: "/terms",
   },
   openGraph: {
-    title: "Uslovi korišćenja — Enigma Digital",
+    title: withSiteName("Uslovi korišćenja"),
     description:
-      "Pravila i uslovi pod kojima koristite sajt i digitalne usluge Enigma Digital.",
+      "Pravila i uslovi pod kojima koristite sajt i digitalne usluge Enigma IT.",
     type: "website",
+    siteName: SITE_NAME,
     locale: "sr_RS",
     url: "/terms",
     // Next metadata ne spaja duboko: bez ovoga stranica ostaje bez og:image.

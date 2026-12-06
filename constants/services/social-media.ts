@@ -210,7 +210,7 @@ export const socialMedia: ServicePageContent = {
   },
 
   seo: {
-    title: "Društvene mreže i content — Enigma Digital",
+    title: "Društvene mreže i content",
     description:
       "Strategija kanala, produkcija sadržaja i community management. Kreativa za 24 sata i kampanje koje kumuliraju rezultate.",
   },

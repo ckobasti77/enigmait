@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment, useActionState, useEffect, useRef } from "react";
-import { Send } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Check, Send } from "lucide-react";
 import { sendGAEvent } from "@next/third-parties/google";
 
 import {
@@ -9,6 +10,16 @@ import {
   CONTACT_INTERESTS_FIELD,
 } from "@/constants/contactInterests";
 import { submitContact, type ContactFormState } from "../actions";
+
+const DVISION_PACKAGE_LABELS: Record<string, string> = {
+  starter: "DVision — Starter",
+  pro: "DVision — Pro",
+  "pro-launch": "DVision — Pro · 3 meseca",
+  "pro-godina": "DVision — Pro · godina dana",
+  ultra: "DVision — Ultra",
+  "ultra-launch": "DVision — Ultra · 3 meseca",
+  "ultra-godina": "DVision — Ultra · godina dana",
+};
 
 const initialState: ContactFormState = {
   status: "idle",
@@ -39,6 +50,9 @@ export default function ContactForm() {
     FormData
   >(submitContact, initialState);
   const formRef = useRef<HTMLFormElement>(null);
+  const searchParams = useSearchParams();
+  const paketParam = searchParams.get("paket") ?? "";
+  const selectedPackageLabel = DVISION_PACKAGE_LABELS[paketParam] ?? null;
 
   useEffect(() => {
     if (state.status === "success") {
@@ -86,6 +100,12 @@ export default function ContactForm() {
             ili postojeće istraživanje pomoći će nam da odgovorimo prilagođenim
             planom.
           </p>
+          {selectedPackageLabel ? (
+            <div className="inline-flex items-center gap-2 rounded-full border border-theme theme-card-muted px-3.5 py-1.5 text-xs font-semibold text-theme-primary">
+              <Check aria-hidden className="h-3.5 w-3.5 text-[var(--card-trace)]" />
+              <span>Izabrani paket: {selectedPackageLabel}</span>
+            </div>
+          ) : null}
         </div>
         <form ref={formRef} className="space-y-4" action={formAction}>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -134,6 +154,11 @@ export default function ContactForm() {
               rows={4}
               name="message"
               required
+              defaultValue={
+                selectedPackageLabel
+                  ? `Zanima nas paket ${selectedPackageLabel}. `
+                  : undefined
+              }
               placeholder={FLOAT_PLACEHOLDER}
               className="float-field-input"
             />

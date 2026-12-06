@@ -98,7 +98,7 @@ export default function CookiePolicy() {
             <Section title="1. Ko obrađuje podatke">
               <p>
                 Sajt <span className="font-medium text-theme-primary">enigmait.rs</span>{" "}
-                održava <span className="font-medium text-theme-primary">Enigma Digital</span>.
+                održava <span className="font-medium text-theme-primary">Enigma IT</span>.
               </p>
               <p>
                 Za pitanja o kolačićima i ličnim podacima:{" "}
@@ -147,7 +147,7 @@ export default function CookiePolicy() {
                       [
                         "enigma_consent_v1",
                         "localStorage",
-                        "Enigma Digital",
+                        "Enigma IT",
                         "Pamti tvoj izbor o kolačićima, da te ne pitamo pri svakoj poseti",
                         "Do brisanja podataka pregledača",
                       ],

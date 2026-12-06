@@ -200,7 +200,7 @@ export const uiUxDesign: ServicePageContent = {
   },
 
   seo: {
-    title: "UI/UX dizajn — Enigma Digital",
+    title: "UI/UX dizajn",
     description:
       "Dizajn sistemi, istraživanje korisnika i prototipovi koji se mere: manji drop-off, veća konverzija i WCAG 2.2 AA pristupačnost.",
   },

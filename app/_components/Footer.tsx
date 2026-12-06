@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="grid gap-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.6fr)_minmax(0,0.85fr)] lg:gap-12">
           <div className="space-y-4">
             <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.5em] text-cyan-400">
-              Enigma Digital
+              Enigma IT
             </span>
             <h2 className="max-w-sm font-aeonik text-xl font-medium leading-snug text-theme-primary md:text-2xl">
               Iskustva koja definišu brend.
@@ -108,7 +108,7 @@ export default function Footer() {
           {/* One template literal = one text node: the i18n dynamic pattern
               matches the whole © line, and JSX interpolation would split it
               into three nodes the walker can never match. */}
-          <p>{`© ${new Date().getFullYear()} Enigma Digital. Sva prava zadržana.`}</p>
+          <p>{`© ${new Date().getFullYear()} Enigma IT. Sva prava zadržana.`}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="/privacy" className="transition-theme hover:text-theme-primary">
               Politika privatnosti

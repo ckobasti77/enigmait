@@ -1,4 +1,5 @@
 import { DISCIPLINE_ORDER, disciplineHref, disciplines } from "@/constants/disciplines";
+import { SITE_NAME } from "@/constants/site";
 
 /**
  * The section's own copy - the three lines above the six panels.
@@ -57,7 +58,7 @@ export const ITEM_LIST_JSON_LD = JSON.stringify({
         serviceType: discipline.title,
         provider: {
           "@type": "Organization",
-          name: "Enigma Digital",
+          name: SITE_NAME,
         },
       },
     };

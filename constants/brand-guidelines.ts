@@ -1,7 +1,7 @@
 export const brandGuidelines = [
   {
     title: "Osnovni narativ",
-    body: "Enigma Digital postoji da ambicioznim timovima pomogne da složene ciljeve rasta pretvore u merljive product pobede. Naš jezik treba da signalizira partnerstvo, zamah i odgovornost - manje agencijskog ukrasa, više inženjerski oblikovanih ishoda.",
+    body: "Enigma IT postoji da ambicioznim timovima pomogne da složene ciljeve rasta pretvore u merljive product pobede. Naš jezik treba da signalizira partnerstvo, zamah i odgovornost - manje agencijskog ukrasa, više inženjerski oblikovanih ishoda.",
   },
   {
     title: "Glas i ton",
@@ -17,7 +17,7 @@ export const brandGuidelines = [
   },
   {
     title: "Tipografija",
-    body: "Naslovi koriste prilagođeni Aeonik stack, uz opcioni uppercase tracking. Prateći copy ostaje u Aeonik regular ili light varijanti sa prostranim leading-om. Deltha i Broken Console koristite samo za hero momente i motion sadržaj.",
+    body: "Naslovi (h1 i h2) koriste Microgramma D Extended Bold, prošireni display font koji nosi sopstvenu širinu, pa mu treba otvoreno razmicanje slova i prostran leading. Prateći copy ostaje u Aeonik regular ili light varijanti sa prostranim leading-om. Broken Console koristite za kickere i oznake, sitan i velikim slovima.",
   },
   {
     title: "Vizuali i motion",

@@ -23,6 +23,15 @@ export default function AutoTypingConsole({ text, className, as: Tag = "h1" } : 
     if (!titleRef.current || !cursorRef.current) return;
 
     const letters = titleRef.current.querySelectorAll<HTMLElement>(".letter");
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduce) {
+      gsap.set(letters, { opacity: 1 });
+      gsap.set(cursorRef.current, { opacity: 0 });
+      return;
+    }
 
     gsap.set(letters, { opacity: 0 });
 
@@ -64,7 +73,7 @@ export default function AutoTypingConsole({ text, className, as: Tag = "h1" } : 
       // reveal would be a second animation on the same glyphs.
       data-reveal="off"
       className={`
-        relative text-white leading-tight
+        relative text-theme-primary leading-tight
         text-5xl
         whitespace-normal font-broken-console
         ${className}
@@ -76,7 +85,7 @@ export default function AutoTypingConsole({ text, className, as: Tag = "h1" } : 
         </span>
       ))}
 
-      <span ref={cursorRef} className="absolute -top-2.5 -left-[0.65em] w-[0.65em] h-[1em] bg-white" />
+      <span ref={cursorRef} className="absolute -top-2.5 -left-[0.65em] w-[0.65em] h-[1em] bg-current opacity-0" />
     </Tag>
   );
 }
