@@ -47,8 +47,8 @@ export default function PricingCard({
       data-dv-accent={tier.accent}
       data-selected={selected ? "true" : undefined}
       className={cn(
-        "dv-card-wrap relative h-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        tier.featured && "lg:scale-[1.03]",
+        "dv-card-wrap relative h-full transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        tier.featured && "lg:-translate-y-2",
         selected && "z-20"
       )}
     >

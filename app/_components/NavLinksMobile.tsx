@@ -130,11 +130,16 @@ const NavLinksMobile = ({
     <div
       ref={overlayRef}
       className={clsx(
-        "fixed inset-0 z-[45] flex h-[100dvh] w-full flex-col overflow-hidden transition-[transform,opacity,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:hidden!",
+        "fixed inset-0 z-[45] flex h-[100dvh] w-full flex-col overflow-hidden will-change-[translate,opacity] motion-reduce:transition-none! lg:hidden!",
         navOpen
           ? "visible pointer-events-auto translate-y-0 opacity-100"
           : "invisible pointer-events-none -translate-y-full opacity-0"
       )}
+      style={{
+        transition: navOpen
+          ? "translate 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease-out, visibility 0s linear 0s"
+          : "translate 0.36s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease-in, visibility 0s linear 0.36s",
+      }}
       role="dialog"
       aria-modal="true"
       aria-hidden={!navOpen}
@@ -147,7 +152,7 @@ const NavLinksMobile = ({
       {/* Gradient accent — top-right */}
       <div
         className={clsx(
-          "pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-gradient-to-bl from-blue-600/20 via-pink-500/10 to-transparent blur-3xl transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none",
+          "pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-gradient-to-bl from-blue-600/20 via-pink-500/10 to-transparent blur-3xl transition-[scale,opacity] duration-500 ease-out motion-reduce:transition-none",
           navOpen ? "scale-100 opacity-100" : "scale-75 opacity-0"
         )}
       />
@@ -186,13 +191,13 @@ const NavLinksMobile = ({
               <div
                 key={link.id}
                 className={clsx(
-                  "transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none",
+                  "transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                   navOpen
                     ? "translate-y-0 opacity-100"
-                    : "translate-y-4 opacity-0"
+                    : "-translate-y-3 opacity-0"
                 )}
                 style={{
-                  transitionDelay: navOpen ? `${70 + i * 40}ms` : "0ms",
+                  transitionDelay: navOpen ? `${90 + i * 50}ms` : "0ms",
                 }}
               >
                 <div
@@ -312,11 +317,11 @@ const NavLinksMobile = ({
         {/* Footer strip */}
         <div
           className={clsx(
-            "mt-8 flex items-end justify-between gap-4 border-t border-white/[0.07] pt-6 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none",
+            "mt-8 flex items-end justify-between gap-4 border-t border-white/[0.07] pt-6 transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
             navOpen ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
           )}
           style={{
-            transitionDelay: navOpen ? "180ms" : "0ms",
+            transitionDelay: navOpen ? "220ms" : "0ms",
           }}
         >
           <div>
