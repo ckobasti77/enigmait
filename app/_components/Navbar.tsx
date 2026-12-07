@@ -15,6 +15,7 @@ import CtaButton from "@/components/ui/cta-button";
 import NavbarCubeMark from "./NavbarCubeMark";
 import { navLinks } from "@/constants/navLinks";
 import { useNavVisibility } from "@/hooks/useNavVisibility";
+import { useSmoothHomeNav } from "./SmoothScrollProvider";
 import { ArrowUpRight } from "lucide-react";
 
 gsap.registerPlugin(useGSAP);
@@ -25,6 +26,7 @@ const ctaLink = navLinks.find((link) => link.cta);
 
 const Navbar = () => {
   const pathname = usePathname();
+  const handleHomeClick = useSmoothHomeNav();
   const [navOpen, setNavOpen] = useState(false);
   const [currentDropdown, setCurrentDropdown] = useState(0);
   const wordmarkMaskRef = useRef<HTMLSpanElement>(null);
@@ -223,6 +225,8 @@ const Navbar = () => {
 
           <Link
             href="/"
+            scroll={false}
+            onClick={(event) => handleHomeClick?.(event, closeMenu)}
             className="relative z-10 inline-flex w-[112px] min-w-0 items-center justify-self-start gap-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 max-[359px]:w-auto sm:w-[160px] sm:gap-2.5 lg:w-[224px] xl:w-[244px]"
             aria-label="Enigma IT — početna"
           >

@@ -6,6 +6,7 @@ import SocialDropdown from "./_components/SocialDropdown";
 import Footer from "./_components/Footer";
 import VideoBackgroundGlobal from "./_components/VideoBackgroundGlobal";
 import localFont from "next/font/local";
+import { Plus_Jakarta_Sans, Saira } from "next/font/google";
 import { ThemeProvider } from "./_components/ThemeProvider";
 import { ConsentProvider } from "./_components/ConsentProvider";
 import CookieConsent from "./_components/CookieConsent";
@@ -43,40 +44,13 @@ const terminal = localFont({
   variable: "--font-terminal",
 });
 
-const aeonik = localFont({
-  src: [
-    {
-      path: "../public/assets/fonts/aeonik/aeonik-light.otf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../public/assets/fonts/aeonik/aeonik-light-italic.otf",
-      weight: "300",
-      style: "italic",
-    },
-    {
-      path: "../public/assets/fonts/aeonik/aeonik-regular.otf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/assets/fonts/aeonik/aeonik-regular-italic.otf",
-      weight: "400",
-      style: "italic",
-    },
-    {
-      path: "../public/assets/fonts/aeonik/aeonik-bold.otf",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../public/assets/fonts/aeonik/aeonik-bold-italic.otf",
-      weight: "700",
-      style: "italic",
-    },
-  ],
+// Plus Jakarta Sans (latin + latin-ext) is the closest geometric neo-grotesque
+// twin to Aeonik with full native Serbian diacritics (č ć đ š ž Č Ć Đ Š Ž).
+const aeonik = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-aeonik",
+  display: "swap",
 });
 
 const brokenConsole = localFont({
@@ -95,14 +69,12 @@ const brokenConsole = localFont({
   variable: "--font-broken-console",
 });
 
-const microgramma = localFont({
-  src: [
-    {
-      path: "../public/assets/fonts/microgramma-d-extended-bold.otf",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+// Saira Expanded (wdth=125, wght=700, latin + latin-ext) is the closest squared
+// geometric display twin to Microgramma D Extended Bold with native 700 weight
+// and complete Serbian diacritic support (no mismatched č/ć/đ fallbacks).
+const microgramma = Saira({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
   variable: "--font-microgramma",
   display: "swap",
 });

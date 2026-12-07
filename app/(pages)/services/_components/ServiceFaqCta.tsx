@@ -1,37 +1,42 @@
+import { ArrowUpRight } from "lucide-react";
+
+import { Card } from "@/components/ui/card";
 import CtaButton from "@/components/ui/cta-button";
 
 /**
- * The page's closing invitation, for the reader the FAQ didn't answer: a
- * kicker, the headline, one line and the ask - centred, borderless, set off
- * from the FAQ card above by space and a single soft glow rather than by
- * another bordered box (which here would read as one more FAQ item).
- *
- * The heading is a real display `h2` now, in the site's Microgramma face like
- * every other section title - the same face already carries the FAQ header's
- * own Serbian diacritics above it, so there is nothing to opt out of. Its copy,
- * the kicker and the line all arrive word by word on the site-wide reveal; the
- * body is a plain block so the words are not scattered by a flex gap.
+ * The page's closing invitation, for the reader the FAQ didn't answer:
+ * framed inside Enigma IT's cursor-reactive hairline Card with soft ambient
+ * glow behind it so the closing CTA carries the exact same material craft as
+ * the rest of the site.
  */
 export default function ServiceFaqCta() {
   return (
-    <section className="site-gutter py-20 transition-theme sm:py-24">
+    <section className="site-gutter relative py-20 transition-theme sm:py-24">
       <div className="site-container">
         <div className="service-faq-cta">
           <span aria-hidden className="service-faq-cta-glow glow-accent" />
-          <div className="service-faq-cta-body">
-            <span className="block text-xs uppercase tracking-[0.6em] text-cyan-400">
-              Sledeći korak
-            </span>
-            <h2 className="mt-4 text-2xl leading-snug text-theme-primary md:text-3xl">
-              Imate specifično pitanje?
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-theme-muted">
-              Pišite nam i dobićete jasan odgovor.
-            </p>
-            <div className="mt-8 flex justify-center">
-              <CtaButton href="/contact" text="Pitajte nas" />
+          <Card
+            cursorGlow
+            className="relative z-10 mx-auto w-full max-w-3xl px-6 py-10 text-center sm:px-12 sm:py-12"
+          >
+            <div className="service-faq-cta-body mx-auto">
+              <span className="block text-xs font-semibold uppercase tracking-[0.5em] text-[var(--card-trace)]">
+                Sledeći korak
+              </span>
+              <h2 className="mt-4 text-2xl leading-snug text-balance text-theme-primary md:text-3xl">
+                Imate specifično pitanje?
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-theme-muted">
+                Pišite nam i dobićete jasan odgovor.
+              </p>
+              <div className="mt-8 flex justify-center">
+                <CtaButton href="/contact" size="lg">
+                  Pitajte nas
+                  <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </CtaButton>
+              </div>
             </div>
-          </div>
+          </Card>
         </div>
       </div>
     </section>

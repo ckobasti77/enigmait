@@ -1,57 +1,46 @@
 "use client";
 
-import { ArrowRight, Check, Download } from "lucide-react";
-import Link from "next/link";
+import { Check, FileText } from "lucide-react";
 
-import { RevealCard } from "@/components/ui/card";
-import CtaButton from "@/components/ui/cta-button";
+import { Card } from "@/components/ui/card";
 import { TraceButton } from "@/components/ui/trace-button";
 import { cn } from "@/lib/utils";
 
 import AnimatedPrice from "./AnimatedPrice";
-import { detailSlug } from "./detail-data";
 import {
   type BillingPeriod,
   type Tier,
-  LAUNCH_MONTHS,
-  RETAINER_MONTHLY,
-  YEARLY_DISCOUNT_PERCENT,
-  YEARLY_FREE_MONTHS,
-  YEARLY_SAVINGS,
+  computePricing,
   formatEu,
-  retainerMonthly,
-  tierTotal,
+  meseci,
 } from "./pricing-data";
 
 type PricingCardProps = {
   tier: Tier;
   period: BillingPeriod;
-  /** This plan is the one the visitor picked ("Izaberi paket"). */
+  /** Whether this tier is currently confirmed/chosen. */
   selected?: boolean;
-  /** Called with the tier id when the visitor picks this plan. */
-  onSelect?: (id: string) => void;
+  /** Opens the confirmation modal for this tier. */
+  onChoose: (tier: Tier) => void;
 };
 
 /**
- * Tier card built directly on Enigma IT's `RevealCard` primitive:
- * - Two light streaks split from the top edge and trace the 14px corners in
- *   the tier's own hue (`sky` → `cyan` → `violet`, or phosphor ramp in alt mood).
- * - Featured (`Pro`) and selected cards carry an orbiting 1px conic rim glow
- *   (`.dv-card-conic`) matching the navbar services glass panel.
- * - Setup fee is intentionally static (client requirement: zero animation);
- *   only the monthly retainer counts smoothly 790 ↔ 658 via `AnimatedPrice`.
+ * Tier card built on Enigma IT's `RevealCard` primitive:
+ * - Price bay splits clearly into Brending + Sajt + Marketing (mesečno),
+ *   underlined by the full base price (struck-through on the left) and the
+ *   discounted total on the right (−10% for 3 months, −20% for 12 months).
+ * - PDF offer link sits above the bottom CTA; "Izaberi paket" is anchored at
+ *   the very bottom of every card.
  */
 export default function PricingCard({
   tier,
   period,
   selected = false,
-  onSelect,
+  onChoose,
 }: PricingCardProps) {
   const elevated = Boolean(tier.badge);
-  const isYearly = period === "yearly";
-  const slug = detailSlug(tier.id, period);
-  const pdfHref = `/assets/downloads/dvision-${slug}.pdf`;
-  const launchSum = tierTotal(tier, "launch");
+  const calc = computePricing(tier, period);
+  const yearlyCalc = computePricing(tier, "yearly");
 
   return (
     <div
@@ -59,7 +48,7 @@ export default function PricingCard({
       data-selected={selected ? "true" : undefined}
       className={cn(
         "dv-card-wrap relative h-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        tier.featured && "lg:scale-[1.035]",
+        tier.featured && "lg:scale-[1.03]",
         selected && "z-20"
       )}
     >
@@ -78,19 +67,19 @@ export default function PricingCard({
         />
       ) : null}
 
-      {/* Orbiting conic 1px rim glow for Pro (featured) or whichever tier is chosen */}
+      {/* Orbiting conic 1px rim glow for Pro (featured) or confirmed tier */}
       {tier.featured || selected ? (
         <div aria-hidden className="dv-card-conic" />
       ) : null}
 
-      {/* Top tier badge ("Preporučeno" / "Najveća vrednost") */}
+      {/* Top tier badge */}
       {tier.badge ? (
         <span className="absolute -top-3.5 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--dv-accent)] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--dv-accent-ink)] shadow-[0_10px_28px_-8px_var(--dv-accent-glow)]">
           {tier.badge}
         </span>
       ) : null}
 
-      {/* Active selection chip */}
+      {/* Confirmed selection chip */}
       {selected ? (
         <span className="discount-pop absolute -right-2 -top-3.5 z-40 inline-flex items-center gap-1 rounded-full bg-[var(--dv-accent)] px-2.5 py-1 text-[11px] font-bold text-[var(--dv-accent-ink)] shadow-[0_8px_22px_-6px_var(--dv-accent-glow)] ring-2 ring-background">
           <Check aria-hidden className="h-3 w-3 stroke-[2.6]" />
@@ -98,12 +87,12 @@ export default function PricingCard({
         </span>
       ) : null}
 
-      <RevealCard
+      <Card
         as="article"
         cursorGlow
         className="relative z-10 flex h-full flex-col p-6 sm:p-7"
       >
-        {/* Top luminous accent hairline reinforcement */}
+        {/* Top luminous hairline bar */}
         <span
           aria-hidden
           className="pointer-events-none -mx-6 -mt-6 mb-6 block h-1 sm:-mx-7 sm:-mt-7"
@@ -124,15 +113,9 @@ export default function PricingCard({
               className="h-2 w-2 rounded-full bg-[var(--dv-accent)] shadow-[0_0_10px_var(--dv-accent-glow)]"
             />
           </div>
-          {tier.hasRetainer ? (
-            <span className="rounded-full border border-theme px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-theme-muted">
-              {isYearly ? "12 mes." : `${LAUNCH_MONTHS} mes.`}
-            </span>
-          ) : (
-            <span className="rounded-full border border-theme px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-theme-muted">
-              Jednokratno
-            </span>
-          )}
+          <span className="rounded-full border border-theme px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-theme-muted">
+            {calc.months} {meseci(calc.months)}
+          </span>
         </div>
 
         <p className="mt-2.5 text-sm leading-relaxed text-theme-muted">
@@ -140,159 +123,137 @@ export default function PricingCard({
         </p>
 
         {/* Recessed telemetry price bay:
-            Setup fee stays static (never animates); monthly retainer counts
-            790 ↔ 658 with tabular-nums and reveals the −17% pill on Yearly. */}
+            Brending + Sajt + Marketing (mesečno), underlined by struck-through
+            full total on the left and discounted final price on the right. */}
         <div className="dv-price-bay mt-6 p-4">
-          <div className="space-y-3">
-            {/* Setup fee — static, no animation */}
+          <div className="space-y-2.5 text-xs">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-theme-muted">
-                Setup fee · jednokratno
+              <span className="font-semibold uppercase tracking-[0.12em] text-theme-muted">
+                Brending
               </span>
-              <span className="flex items-baseline gap-1 whitespace-nowrap tabular-nums">
-                <span className="text-2xl font-bold leading-none tracking-tight text-theme-primary sm:text-[1.75rem]">
-                  {formatEu(tier.oneTime)}
-                </span>
-                <span className="text-base font-semibold text-theme-muted">€</span>
+              <span className="text-sm font-bold tabular-nums text-theme-primary">
+                {formatEu(calc.branding)} €
               </span>
             </div>
 
-            <div className="h-px bg-border/70" aria-hidden />
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="font-semibold uppercase tracking-[0.12em] text-theme-muted">
+                Sajt
+              </span>
+              <span className="text-sm font-bold tabular-nums text-theme-primary">
+                {formatEu(calc.website)} €
+              </span>
+            </div>
 
-            {/* Retainer row */}
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-theme-muted">
-                  Retainer · mesečno
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="font-semibold uppercase tracking-[0.12em] text-theme-muted">
+                Marketing · mesečno
+              </span>
+              <span className="text-right tabular-nums">
+                <span className="text-sm font-bold text-theme-primary">
+                  {formatEu(calc.marketingMonthly)} €
                 </span>
-                {tier.hasRetainer && isYearly ? (
-                  <span
-                    key="yearly-discount-pill"
-                    className="discount-pop inline-flex items-center rounded-full bg-[var(--dv-accent)] px-1.5 py-0.5 text-[10px] font-bold leading-none text-[var(--dv-accent-ink)]"
-                  >
-                    −{YEARLY_DISCOUNT_PERCENT}%
-                  </span>
-                ) : null}
-              </div>
-
-              {tier.hasRetainer ? (
-                <div className="flex items-baseline gap-2 whitespace-nowrap tabular-nums">
-                  {isYearly ? (
-                    <span className="text-xs font-medium text-theme-muted/70 line-through">
-                      {formatEu(RETAINER_MONTHLY)} €
-                    </span>
-                  ) : null}
-                  <span className="flex items-baseline gap-1">
-                    <AnimatedPrice
-                      value={retainerMonthly(period)}
-                      reserve={RETAINER_MONTHLY}
-                      className="text-2xl font-bold leading-none tracking-tight text-[var(--dv-accent)] sm:text-[1.75rem]"
-                    />
-                    <span className="text-base font-semibold text-theme-muted">€</span>
-                  </span>
-                </div>
-              ) : (
-                <span className="text-2xl font-bold leading-none tracking-tight text-theme-muted/60">
-                  —
+                <span className="ml-1 text-[11px] font-medium text-theme-muted">
+                  / mes × {calc.months}
                 </span>
-              )}
+              </span>
             </div>
           </div>
 
-          {/* Transparent commitment footer */}
-          <p className="mt-3 border-t border-border/50 pt-2.5 text-[11px] leading-snug text-theme-muted">
-            {tier.hasRetainer ? (
-              isYearly ? (
-                <>
-                  <span className="font-semibold text-[var(--dv-accent)]">
-                    Ušteda {formatEu(YEARLY_SAVINGS)} €
-                  </span>{" "}
-                  ({YEARLY_FREE_MONTHS} meseca besplatno) · plaća se odjednom · launch + growth
-                </>
-              ) : (
-                <>
-                  Min. {LAUNCH_MONTHS} meseca · launch ukupno{" "}
-                  <span className="font-semibold tabular-nums text-theme-primary">
-                    {formatEu(launchSum)} €
-                  </span>
-                </>
-              )
-            ) : (
-              <>Bez mesečne obaveze — sve u setup fee-u.</>
-            )}
-          </p>
+          {/* Underlined total row: struck-through full price left, final price right */}
+          <div className="mt-3.5 border-t border-border/80 pt-3">
+            <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-theme-muted">
+              <span>Ukupno ({calc.months} {meseci(calc.months)})</span>
+              <span
+                key={`disc-${calc.discountPercent}`}
+                className="discount-pop rounded-full bg-[var(--dv-accent)] px-2 py-0.5 text-[10px] font-bold leading-none text-[var(--dv-accent-ink)]"
+              >
+                −{calc.discountPercent}%
+              </span>
+            </div>
+
+            <div className="mt-2 flex items-baseline justify-between gap-3 tabular-nums">
+              <span className="text-base font-semibold text-theme-muted/70 line-through">
+                {formatEu(calc.baseTotal)} €
+              </span>
+              <span className="flex items-baseline gap-1 whitespace-nowrap">
+                <AnimatedPrice
+                  value={calc.finalTotal}
+                  reserve={yearlyCalc.finalTotal}
+                  className="text-3xl font-bold leading-none tracking-tight text-[var(--dv-accent)]"
+                />
+                <span className="text-lg font-semibold text-theme-muted">€</span>
+              </span>
+            </div>
+
+            <p className="mt-2 text-[11px] leading-snug text-theme-muted">
+              Ušteda{" "}
+              <span className="font-semibold tabular-nums text-[var(--dv-accent)]">
+                {formatEu(calc.savings)} €
+              </span>{" "}
+              · plaća se odjednom za {calc.months} {meseci(calc.months)}
+            </p>
+          </div>
         </div>
 
-        {/* Deliverables */}
-        <ul className="mt-6 flex-1 space-y-2.5">
-          {tier.features.map((feature, index) => {
-            const isBaseCarry = index === 0 && feature.startsWith("Sve iz ");
-            return (
-              <li
-                key={feature}
+        {/* Deliverables with support for structured sub-lists */}
+        <ul className="mt-6 flex-1 space-y-3">
+          {tier.cardFeatures.map((item) => (
+            <li key={item.label} className="text-sm leading-relaxed">
+              <div
                 className={cn(
-                  "flex gap-2.5 text-sm leading-relaxed",
-                  isBaseCarry
+                  "flex gap-2.5",
+                  item.carryOver
                     ? "font-semibold text-theme-primary"
-                    : "text-theme-muted"
+                    : "text-theme-primary/90"
                 )}
               >
                 <Check
                   aria-hidden
                   className="mt-0.5 h-4 w-4 shrink-0 text-[var(--dv-accent)]"
                 />
-                <span>{feature}</span>
-              </li>
-            );
-          })}
+                <span>{item.label}</span>
+              </div>
+              {item.subItems && item.subItems.length > 0 ? (
+                <ul className="mt-1.5 ml-6 space-y-1 text-xs leading-relaxed text-theme-muted">
+                  {item.subItems.map((sub) => (
+                    <li key={sub} className="flex gap-2">
+                      <span
+                        aria-hidden
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--dv-accent)]/75"
+                      />
+                      <span>{sub}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </li>
+          ))}
         </ul>
 
-        {/* Actions */}
-        <div className="mt-7 border-t border-theme pt-5">
-          {selected ? (
-            <CtaButton
-              href={`/contact?paket=${slug}`}
-              variant="primary"
-              size="lg"
-              className="w-full"
-            >
-              Zakaži poziv
-            </CtaButton>
-          ) : (
-            <TraceButton
-              variant={elevated ? "primary" : "secondary"}
-              size="lg"
-              className="w-full"
-              onClick={() => onSelect?.(tier.id)}
-            >
-              Izaberi paket
-            </TraceButton>
-          )}
+        {/* PDF offer link above bottom CTA; "Izaberi paket" pinned at the very bottom */}
+        <div className="mt-7 space-y-3 border-t border-theme pt-5">
+          <a
+            href={tier.pdfFile}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border border-theme theme-card-muted px-4 py-2 text-xs font-semibold text-theme-muted transition-colors hover:border-[var(--dv-accent-ring)] hover:text-[var(--dv-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]"
+          >
+            <FileText aria-hidden className="h-3.5 w-3.5" />
+            <span>Pogledaj / preuzmi PDF ponudu</span>
+          </a>
 
-          <div className="mt-2.5 flex items-center justify-between gap-2">
-            <Link
-              href={`/dvision/paket/${slug}`}
-              className="group/link inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 text-xs font-medium text-theme-muted transition-colors hover:text-[var(--dv-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <span>Detaljno o paketu</span>
-              <ArrowRight
-                aria-hidden
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5"
-              />
-            </Link>
-
-            <a
-              href={pdfHref}
-              download
-              aria-label={`Preuzmi PDF za ${tier.name}`}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-theme-muted transition-colors hover:text-theme-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <Download aria-hidden className="h-3.5 w-3.5" />
-              <span>PDF</span>
-            </a>
-          </div>
+          <TraceButton
+            type="button"
+            variant={elevated || selected ? "primary" : "secondary"}
+            size="lg"
+            className="w-full"
+            onClick={() => onChoose(tier)}
+          >
+            {selected ? "Izabran paket · Promeni / potvrdi" : "Izaberi paket"}
+          </TraceButton>
         </div>
-      </RevealCard>
+      </Card>
     </div>
   );
 }

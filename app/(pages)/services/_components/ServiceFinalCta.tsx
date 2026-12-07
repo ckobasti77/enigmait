@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
+import { Card } from "@/components/ui/card";
 import CtaButton from "@/components/ui/cta-button";
 import {
   DISCIPLINE_ORDER,
@@ -12,9 +13,8 @@ import {
 import type { ServicePageContent } from "@/constants/services/types";
 
 /**
- * Closing band plus free internal linking: the previous/next discipline pair
- * is derived from DISCIPLINE_ORDER, zero new data. Titles come from
- * `disciplines` (EN source - the i18n walker already owns those pairs).
+ * Closing band plus internal linking across disciplines: framed with Enigma IT's
+ * luminous hairline, ambient heading glow, and bordered sibling navigation cards.
  */
 export default function ServiceFinalCta({
   content,
@@ -31,47 +31,72 @@ export default function ServiceFinalCta({
   const next = DISCIPLINE_ORDER[(index + 1) % DISCIPLINE_ORDER.length];
 
   return (
-    <section className="site-gutter theme-section border-t border-theme py-20 transition-theme sm:py-24">
-      <div className="site-container flex flex-col items-center gap-6 text-center">
-        <h2 className="max-w-3xl text-2xl leading-snug text-theme-primary md:text-3xl">
-          {finalCta.title}
-        </h2>
-        <p className="max-w-2xl text-base leading-relaxed text-theme-muted">
-          {finalCta.body}
-        </p>
-        <div className="flex flex-wrap justify-center gap-3 pt-2">
-          {finalCta.ctas.map((cta) => (
-            <CtaButton
-              key={cta.href + cta.label}
-              href={cta.href}
-              variant={cta.variant ?? "primary"}
-            >
-              {cta.label}
-            </CtaButton>
-          ))}
-        </div>
+    <section className="site-gutter theme-section relative border-t border-theme py-20 transition-theme sm:py-24">
+      <div aria-hidden className="section-heading-glow" />
+      <div className="site-container relative z-10 flex flex-col items-center gap-10">
+        <Card
+          cursorGlow
+          className="flex w-full max-w-4xl flex-col items-center gap-5 px-6 py-10 text-center sm:px-12 sm:py-12"
+        >
+          <h2 className="max-w-3xl text-2xl leading-snug text-balance text-theme-primary md:text-3xl">
+            {finalCta.title}
+          </h2>
+          <p className="max-w-2xl text-base leading-relaxed text-theme-muted">
+            {finalCta.body}
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            {finalCta.ctas.map((cta) => {
+              const isPrimary = (cta.variant ?? "primary") === "primary";
+              return (
+                <CtaButton
+                  key={cta.href + cta.label}
+                  href={cta.href}
+                  variant={cta.variant ?? "primary"}
+                  size="lg"
+                >
+                  {cta.label}
+                  {isPrimary ? <ArrowUpRight className="h-4 w-4" aria-hidden /> : null}
+                </CtaButton>
+              );
+            })}
+          </div>
+        </Card>
 
         <nav
           aria-label="Ostale usluge"
-          className="mt-10 flex w-full flex-col gap-4 border-t border-theme pt-6 text-sm sm:flex-row sm:items-center sm:justify-between"
+          className="grid w-full max-w-4xl gap-3 sm:grid-cols-2"
         >
           <Link
             href={disciplineHref(previous)}
-            className="group inline-flex items-center gap-2 text-theme-muted transition-theme hover:text-theme-primary"
+            className="group flex items-center gap-3 rounded-[14px] border border-theme theme-card-muted px-5 py-3.5 text-left transition-colors duration-300 hover:border-[var(--card-trace)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--card-trace)]"
           >
             <ArrowLeft
-              className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5"
+              className="h-4 w-4 shrink-0 text-[var(--card-trace)] transition-transform duration-300 group-hover:-translate-x-1"
               aria-hidden
             />
-            <span>{disciplines[previous].title}</span>
+            <span className="min-w-0">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-theme-muted">
+                Prethodna usluga
+              </span>
+              <span className="mt-0.5 block truncate text-sm font-semibold text-theme-primary transition-colors group-hover:text-[var(--card-trace)]">
+                {disciplines[previous].title}
+              </span>
+            </span>
           </Link>
           <Link
             href={disciplineHref(next)}
-            className="group inline-flex items-center gap-2 text-theme-muted transition-theme hover:text-theme-primary sm:ml-auto"
+            className="group flex items-center justify-end gap-3 rounded-[14px] border border-theme theme-card-muted px-5 py-3.5 text-right transition-colors duration-300 hover:border-[var(--card-trace)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--card-trace)]"
           >
-            <span>{disciplines[next].title}</span>
+            <span className="min-w-0">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-theme-muted">
+                Sledeća usluga
+              </span>
+              <span className="mt-0.5 block truncate text-sm font-semibold text-theme-primary transition-colors group-hover:text-[var(--card-trace)]">
+                {disciplines[next].title}
+              </span>
+            </span>
             <ArrowRight
-              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+              className="h-4 w-4 shrink-0 text-[var(--card-trace)] transition-transform duration-300 group-hover:translate-x-1"
               aria-hidden
             />
           </Link>

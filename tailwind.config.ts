@@ -14,10 +14,12 @@ const config: Config = {
         aeonik: ["var(--font-aeonik)", ...defaultTheme.fontFamily.sans],
         brokenConsole: [
           "var(--font-broken-console)",
+          "var(--font-microgramma)",
           ...defaultTheme.fontFamily.sans,
         ],
         accent: [
           "var(--font-broken-console)",
+          "var(--font-microgramma)",
           ...defaultTheme.fontFamily.sans,
         ],
       },

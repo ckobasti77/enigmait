@@ -1,133 +1,80 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Check, Download, Link2, Sparkles, X } from "lucide-react";
+import { CheckCircle2, Lock, Sparkles } from "lucide-react";
 
 import AutoTypingConsole from "@/components/ui/auto-typing-console";
-import CtaButton from "@/components/ui/cta-button";
 
+import {
+  confirmDvisionSelectionAction,
+  lockDvisionAction,
+  type PersistedSelection,
+} from "../actions";
 import BillingToggle from "./BillingToggle";
 import ComparisonTable from "./ComparisonTable";
+import ConfirmPackageModal from "./ConfirmPackageModal";
 import PricingCard from "./PricingCard";
-import { detailSlug } from "./detail-data";
 import {
   type BillingPeriod,
+  type Tier,
   type TierId,
+  LAUNCH_DISCOUNT_PERCENT,
+  LAUNCH_MONTHS,
   TIERS,
-  YEARLY_FREE_MONTHS,
-  YEARLY_SAVINGS,
+  YEARLY_DISCOUNT_PERCENT,
+  YEARLY_MONTHS,
   formatEu,
-  retainerMonthly,
+  meseci,
 } from "./pricing-data";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// "Izaberi paket" persistence. Chosen plan lives in localStorage and mirrors
-// into the ?paket= URL param so any shared link carries the selection.
-// useSyncExternalStore keeps SSR/hydration deterministic without effects.
-const TIER_IDS: Set<string> = new Set(TIERS.map((t) => t.id));
-const TIER_CHOICE = "dvision-tier";
-const TIER_CHANGE_EVENT = "dvision-tier-change";
-
-function subscribeToTierStore(onStoreChange: () => void) {
-  if (typeof window === "undefined") return () => {};
-  window.addEventListener("storage", onStoreChange);
-  window.addEventListener(TIER_CHANGE_EVENT, onStoreChange);
-  return () => {
-    window.removeEventListener("storage", onStoreChange);
-    window.removeEventListener(TIER_CHANGE_EVENT, onStoreChange);
-  };
-}
-
-function readSelectedTier(): string | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const fromUrl = new URLSearchParams(window.location.search).get("paket");
-    if (fromUrl && TIER_IDS.has(fromUrl)) return fromUrl;
-    const fromStore = localStorage.getItem(TIER_CHOICE);
-    return fromStore && TIER_IDS.has(fromStore) ? fromStore : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeSelectedTier(id: string | null) {
-  if (typeof window === "undefined") return;
-  try {
-    const url = new URL(window.location.href);
-    if (id) {
-      localStorage.setItem(TIER_CHOICE, id);
-      url.searchParams.set("paket", id);
-    } else {
-      localStorage.removeItem(TIER_CHOICE);
-      url.searchParams.delete("paket");
-    }
-    window.history.replaceState({}, "", url.toString());
-    window.dispatchEvent(new Event(TIER_CHANGE_EVENT));
-  } catch {
-    /* non-fatal */
-  }
-}
-
 const TERMS: { index: string; term: string; body: string }[] = [
   {
     index: "01",
-    term: "Branding i launch",
-    body: "Plaća se 40/30/30 po milestone-ima.",
+    term: "Paket od 3 meseca (−10%)",
+    body: "Brending, izrada sajta i 3 meseca marketing retainera plaćaju se odjednom uz 10% paketnog popusta.",
   },
   {
     index: "02",
-    term: "Marketing retainer",
-    body: "Mesečno unapred, uz minimalnu obavezu od 3 meseca.",
+    term: "Godišnja saradnja (−20%)",
+    body: "Brending, izrada sajta i 12 meseci marketing retainera plaćaju se odjednom uz 20% popusta na ceo iznos.",
   },
   {
     index: "03",
-    term: "Godišnja saradnja",
-    body: `${YEARLY_FREE_MONTHS} meseca besplatno — ušteda ${formatEu(YEARLY_SAVINGS)} €.`,
+    term: "Cene i valuta",
+    body: "Sve cene su izražene u EUR, bez PDV-a.",
   },
   {
     index: "04",
-    term: "Profesionalni QA",
-    body: "Van Ultra paketa ide kao zaseban aneks, po dogovoru.",
-  },
-  {
-    index: "05",
-    term: "Cene i valuta",
-    body: "Sve cene su bez PDV-a; obračun u EUR.",
+    term: "Potvrda paketa",
+    body: "Klikom na „Izaberi paket“ i potvrdom u prozoru vaš izbor se čuva i odmah prosleđuje našem timu.",
   },
 ];
 
-export default function DvisionPricingView() {
-  const [period, setPeriod] = useState<BillingPeriod>("launch");
-  const [copied, setCopied] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
+type DvisionPricingViewProps = {
+  initialSelection: PersistedSelection | null;
+};
 
-  const selectedTier = useSyncExternalStore(
-    subscribeToTierStore,
-    readSelectedTier,
-    () => null
+export default function DvisionPricingView({
+  initialSelection,
+}: DvisionPricingViewProps) {
+  const [period, setPeriod] = useState<BillingPeriod>(
+    initialSelection?.period ?? "launch"
   );
-
-  const activeTierObj = TIERS.find((t) => t.id === selectedTier) ?? null;
-
-  const selectTier = (id: string) => writeSelectedTier(id);
-  const clearTier = () => writeSelectedTier(null);
-
-  const handleCopyShareLink = async () => {
-    if (typeof window === "undefined" || !activeTierObj) return;
-    const url = new URL(window.location.href);
-    url.searchParams.set("paket", activeTierObj.id);
-    try {
-      await navigator.clipboard.writeText(url.toString());
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      /* clipboard blocked */
-    }
-  };
+  const [confirmedSelection, setConfirmedSelection] =
+    useState<PersistedSelection | null>(initialSelection);
+  const [highlightedTier, setHighlightedTier] = useState<TierId>(
+    initialSelection?.tierId ?? "pro"
+  );
+  const [pendingTier, setPendingTier] = useState<Tier | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [modalError, setModalError] = useState<string | null>(null);
+  const [justConfirmedMsg, setJustConfirmedMsg] = useState<string | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -158,24 +105,69 @@ export default function DvisionPricingView() {
     { scope: rootRef }
   );
 
-  const selectedSlug = activeTierObj
-    ? detailSlug(activeTierObj.id as TierId, period)
-    : null;
+  const handleOpenModal = (tier: Tier) => {
+    setModalError(null);
+    setPendingTier(tier);
+  };
+
+  const handleConfirm = async (note: string) => {
+    if (!pendingTier) return;
+    setSubmitting(true);
+    setModalError(null);
+
+    try {
+      const result = await confirmDvisionSelectionAction({
+        tierId: pendingTier.id,
+        period,
+        note,
+      });
+
+      if (!result.ok) {
+        setModalError(result.error);
+        return;
+      }
+
+      setConfirmedSelection(result.selection);
+      setHighlightedTier(result.selection.tierId);
+      setPendingTier(null);
+      setJustConfirmedMsg(
+        result.emailSent
+          ? `Izbor paketa ${result.selection.tierName} (${result.selection.months} ${meseci(result.selection.months)} · ${formatEu(result.selection.finalTotal)} €) je potvrđen i poslat na office@enigmait.rs.`
+          : `Izbor paketa ${result.selection.tierName} je sačuvan.${result.warning ? ` (${result.warning})` : ""}`
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const confirmedTierAccent =
+    TIERS.find((t) => t.id === confirmedSelection?.tierId)?.accent ?? "cyan";
 
   return (
-    // `no-reveal` opts the subtree out of the site-wide word-by-word controller
-    // so GSAP hero/section entrances and RevealCard border traces never collide.
     <div ref={rootRef} className="no-reveal" data-dv-accent="cyan">
       {/* Hero */}
       <section className="site-gutter theme-section relative pt-28 pb-12 transition-theme sm:pt-32 sm:pb-16">
         <div className="section-heading-glow" aria-hidden />
         <div className="site-container relative z-10">
+          {/* Subtle session lock button */}
+          <div className="mb-4 flex justify-end">
+            <form action={lockDvisionAction}>
+              <button
+                type="submit"
+                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-theme theme-card-muted px-3 py-1 text-[11px] font-medium text-theme-muted transition-colors hover:border-[var(--dv-accent-ring)] hover:text-theme-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]"
+              >
+                <Lock aria-hidden className="h-3 w-3" />
+                <span>Zaključaj ponudu</span>
+              </button>
+            </form>
+          </div>
+
           <div className="mx-auto max-w-2xl text-center">
             <span
               data-hero
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.5em] text-[var(--dv-accent)]"
             >
-              DVision · Launch program
+              DVision · Ponuda saradnje
             </span>
             <AutoTypingConsole
               as="h1"
@@ -186,12 +178,15 @@ export default function DvisionPricingView() {
               data-hero
               className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-theme-muted md:text-lg"
             >
-              Brending, launch sajt i marketing retainer u tri transparentna plana.
-              Prebacite na godišnju saradnju za uštedu od{" "}
-              <span className="font-semibold tabular-nums text-theme-primary">
-                {formatEu(YEARLY_SAVINGS)} €
-              </span>
-              .
+              Brending, web platforma i marketing u tri jasna paketa — uz{" "}
+              <span className="font-semibold text-theme-primary">
+                {LAUNCH_DISCOUNT_PERCENT}% popusta
+              </span>{" "}
+              za {LAUNCH_MONTHS} meseca ili{" "}
+              <span className="font-semibold text-theme-primary">
+                {YEARLY_DISCOUNT_PERCENT}% popusta
+              </span>{" "}
+              za godišnju saradnju.
             </p>
 
             <div data-hero className="mt-9 flex flex-col items-center gap-3.5">
@@ -201,17 +196,35 @@ export default function DvisionPricingView() {
                   <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--dv-accent-ring)] bg-[var(--dv-accent-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--dv-accent)]">
                     <Sparkles aria-hidden className="h-3.5 w-3.5" />
                     <span>
-                      {YEARLY_FREE_MONTHS} meseca besplatno · ušteda{" "}
-                      {formatEu(YEARLY_SAVINGS)} € · plaća se odjednom
+                      Godišnji paket ({YEARLY_MONTHS} meseci) · −{YEARLY_DISCOUNT_PERCENT}% na ceo iznos
                     </span>
                   </p>
                 ) : (
                   <p className="text-xs font-medium text-theme-muted">
-                    Period saradnje i naplate retainera — bez skrivenih stavki
+                    {LAUNCH_MONTHS} meseca saradnje · −{LAUNCH_DISCOUNT_PERCENT}% paketni popust na ceo iznos
                   </p>
                 )}
               </div>
             </div>
+
+            {/* Live confirmed status banner (shared across sessions via Convex) */}
+            {justConfirmedMsg || confirmedSelection ? (
+              <div
+                data-dv-accent={confirmedTierAccent}
+                role="status"
+                aria-live="polite"
+                className="mx-auto mt-7 flex max-w-xl items-center justify-center gap-2.5 rounded-[14px] border border-[var(--dv-accent-ring)] bg-[var(--dv-accent-soft)] px-4 py-3 text-left text-xs font-medium text-theme-primary sm:text-sm"
+              >
+                <CheckCircle2
+                  aria-hidden
+                  className="h-4 w-4 shrink-0 text-[var(--dv-accent)]"
+                />
+                <span>
+                  {justConfirmedMsg ??
+                    `Trenutno potvrđen izbor: ${confirmedSelection!.tierName} · ${confirmedSelection!.months} ${meseci(confirmedSelection!.months)} (${formatEu(confirmedSelection!.finalTotal)} €)`}
+                </span>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
@@ -225,8 +238,11 @@ export default function DvisionPricingView() {
                 <PricingCard
                   tier={tier}
                   period={period}
-                  selected={selectedTier === tier.id}
-                  onSelect={selectTier}
+                  selected={
+                    confirmedSelection?.tierId === tier.id &&
+                    confirmedSelection?.period === period
+                  }
+                  onChoose={handleOpenModal}
                 />
               </div>
             ))}
@@ -235,8 +251,7 @@ export default function DvisionPricingView() {
             data-reveal
             className="mx-auto mt-10 max-w-xl text-center text-xs leading-relaxed text-theme-muted"
           >
-            Cene su bez PDV-a. Branding i launch se plaćaju 40/30/30 po milestone-ima;
-            marketing retainer mesečno unapred.
+            Sve cene su bez PDV-a, u EUR. Popust važi za kompletan paket (brending + sajt + marketing) plaćen odjednom.
           </p>
         </div>
       </section>
@@ -246,17 +261,18 @@ export default function DvisionPricingView() {
         <div className="site-container space-y-10">
           <header data-reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl leading-snug text-balance text-theme-primary md:text-3xl">
-              Šta je uključeno u svaki plan
+              Poređenje paketa
             </h2>
             <p className="mt-3 text-base leading-relaxed text-theme-muted">
-              Kompletan pregled obima — od naming-a i zaštite žiga do beta talasa i PR-a.
+              Jasan pregled svih razlika između Starter, Pro i Ultra paketa.
             </p>
           </header>
           <div data-reveal>
             <ComparisonTable
               period={period}
-              selectedTier={selectedTier}
-              onSelectTier={selectTier}
+              highlightedTier={highlightedTier}
+              confirmedTierId={confirmedSelection?.tierId ?? null}
+              onHighlightTier={setHighlightedTier}
             />
           </div>
         </div>
@@ -267,10 +283,10 @@ export default function DvisionPricingView() {
         <div className="site-container grid gap-10 md:grid-cols-[0.42fr_1fr]">
           <header data-reveal>
             <h2 className="text-2xl leading-snug text-balance text-theme-primary md:text-3xl">
-              Uslovi i dinamika plaćanja
+              Uslovi saradnje
             </h2>
             <p className="mt-3 text-base leading-relaxed text-theme-muted">
-              Kratko i jasno, bez sitnih slova i skrivenih dodataka.
+              Kratko i jasno, bez skrivenih stavki.
             </p>
           </header>
           <dl data-reveal className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
@@ -297,114 +313,16 @@ export default function DvisionPricingView() {
         </div>
       </section>
 
-      {/* Closing CTA */}
-      <section className="site-gutter theme-section relative border-t border-theme py-24 pb-32 transition-theme">
-        <div className="section-heading-glow" aria-hidden />
-        <div className="site-container relative z-10">
-          <div data-reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl leading-tight text-balance text-theme-primary md:text-4xl">
-              Niste sigurni koji plan?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-theme-muted md:text-lg">
-              Zakažite kratki poziv. Zajedno procenjujemo obim i prilagođavamo ponudu vašem
-              kapacitetu i tempu, bez pritiska.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <CtaButton
-                href={selectedSlug ? `/contact?paket=${selectedSlug}` : "/contact"}
-                variant="primary"
-                size="lg"
-              >
-                {activeTierObj
-                  ? `Zakaži poziv · ${activeTierObj.name}`
-                  : "Zakaži poziv"}
-              </CtaButton>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Floating peeled-glass selection dock once a tier is picked */}
-      {activeTierObj && selectedSlug ? (
-        <aside
-          data-dv-accent={activeTierObj.accent}
-          aria-label="Izabrani paket"
-          className="fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4 pointer-events-none"
-        >
-          <div className="dv-dock pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-2.5 px-4 py-2 sm:flex-nowrap sm:gap-4 sm:px-5 sm:py-2.5">
-            <div className="flex items-center gap-2.5">
-              <span
-                aria-hidden
-                className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--dv-accent)] shadow-[0_0_12px_var(--dv-accent-glow)]"
-              />
-              <div className="leading-tight">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-theme-primary sm:text-sm">
-                  <span>{activeTierObj.name}</span>
-                  {activeTierObj.hasRetainer ? (
-                    <span className="text-[11px] font-medium text-[var(--dv-accent)]">
-                      · {period === "yearly" ? "godišnje" : "3 meseca"}
-                    </span>
-                  ) : null}
-                </div>
-                <div className="text-[11px] tabular-nums text-theme-muted">
-                  {formatEu(activeTierObj.oneTime)} €
-                  {activeTierObj.hasRetainer
-                    ? ` + ${formatEu(retainerMonthly(period))} €/mes`
-                    : " jednokratno"}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <a
-                href={`/assets/downloads/dvision-${selectedSlug}.pdf`}
-                download
-                aria-label="Preuzmi PDF za izabrani paket"
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-theme px-3 text-xs font-semibold text-theme-primary transition-colors hover:border-[var(--dv-accent-ring)] hover:text-[var(--dv-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]"
-              >
-                <Download aria-hidden className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">PDF</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopyShareLink}
-                aria-label="Kopiraj link sa izabranim paketom"
-                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-theme px-3 text-xs font-semibold text-theme-primary transition-colors hover:border-[var(--dv-accent-ring)] hover:text-[var(--dv-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]"
-              >
-                {copied ? (
-                  <>
-                    <Check aria-hidden className="h-3.5 w-3.5 text-[var(--dv-accent)]" />
-                    <span className="text-[var(--dv-accent)]">Kopirano</span>
-                  </>
-                ) : (
-                  <>
-                    <Link2 aria-hidden className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">Podeli</span>
-                  </>
-                )}
-              </button>
-
-              <CtaButton
-                href={`/contact?paket=${selectedSlug}`}
-                variant="primary"
-                size="sm"
-              >
-                Zakaži poziv
-              </CtaButton>
-
-              <button
-                type="button"
-                onClick={clearTier}
-                aria-label="Ukloni izbor paketa"
-                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-theme-muted transition-colors hover:bg-muted/60 hover:text-theme-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]"
-              >
-                <X aria-hidden className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-        </aside>
-      ) : null}
+      {/* Confirmation popup modal */}
+      <ConfirmPackageModal
+        key={pendingTier?.id ?? "closed"}
+        tier={pendingTier}
+        period={period}
+        submitting={submitting}
+        error={modalError}
+        onClose={() => setPendingTier(null)}
+        onConfirm={handleConfirm}
+      />
     </div>
   );
 }

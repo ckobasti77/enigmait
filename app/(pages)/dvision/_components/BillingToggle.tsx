@@ -4,11 +4,15 @@ import type { KeyboardEvent } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { type BillingPeriod, YEARLY_DISCOUNT_PERCENT } from "./pricing-data";
+import {
+  type BillingPeriod,
+  LAUNCH_DISCOUNT_PERCENT,
+  YEARLY_DISCOUNT_PERCENT,
+} from "./pricing-data";
 
-const OPTIONS: { id: BillingPeriod; label: string; hint: string }[] = [
-  { id: "launch", label: "3 meseca", hint: "Launch sprint" },
-  { id: "yearly", label: "Godišnje", hint: "Launch + growth" },
+const OPTIONS: { id: BillingPeriod; label: string; discount: number }[] = [
+  { id: "launch", label: "3 meseca", discount: LAUNCH_DISCOUNT_PERCENT },
+  { id: "yearly", label: "Godišnje", discount: YEARLY_DISCOUNT_PERCENT },
 ];
 
 type BillingToggleProps = {
@@ -18,18 +22,15 @@ type BillingToggleProps = {
 };
 
 /**
- * The billing-period switch: a two-segment frosted glass instrument with a
- * spring-driven sliding pill.
- *
- * Uses `radiogroup` / `radio` semantics with Left/Right arrow navigation.
- * The pill is a single absolutely-positioned element translated by its own
- * width (`translateX(0% | 100%)`), so rapid clicks simply retarget one GPU
- * transform without layout reflow.
- *
- * The yearly segment carries a persistent −17% badge powered by `--dv-accent*`
- * so contrast stays WCAG-AA across light paper, dark midnight, and alt mood.
+ * Two-segment frosted glass billing switch:
+ * - "3 meseca" (−10% paketni popust)
+ * - "Godišnje" (12 meseci · −20% popust)
  */
-export default function BillingToggle({ value, onChange, className }: BillingToggleProps) {
+export default function BillingToggle({
+  value,
+  onChange,
+  className,
+}: BillingToggleProps) {
   const activeIndex = Math.max(
     0,
     OPTIONS.findIndex((option) => option.id === value)
@@ -75,14 +76,17 @@ export default function BillingToggle({ value, onChange, className }: BillingTog
             )}
           >
             <span>{option.label}</span>
-            {option.id === "yearly" ? (
-              <span
-                aria-hidden
-                className="discount-pop absolute -right-2 -top-2.5 z-20 rounded-full bg-[var(--dv-accent)] px-2 py-0.5 text-[10px] font-bold leading-none text-[var(--dv-accent-ink)] shadow-[0_6px_16px_-4px_var(--dv-accent-glow)]"
-              >
-                −{YEARLY_DISCOUNT_PERCENT}%
-              </span>
-            ) : null}
+            <span
+              aria-hidden
+              className={cn(
+                "discount-pop absolute -right-1.5 -top-2.5 z-20 rounded-full px-2 py-0.5 text-[10px] font-bold leading-none",
+                option.id === "yearly"
+                  ? "bg-[var(--dv-accent)] text-[var(--dv-accent-ink)] shadow-[0_6px_16px_-4px_var(--dv-accent-glow)]"
+                  : "border border-[var(--dv-accent-ring)] bg-card text-[var(--dv-accent)]"
+              )}
+            >
+              −{option.discount}%
+            </span>
           </button>
         );
       })}

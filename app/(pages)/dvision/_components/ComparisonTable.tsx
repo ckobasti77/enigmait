@@ -11,20 +11,21 @@ import {
   type TierId,
   COMPARISON,
   TIERS,
+  computePricing,
   formatEu,
-  retainerMonthly,
 } from "./pricing-data";
 
 const CATEGORIES: ComparisonCategory[] = [
-  "Brending i identitet",
-  "Launch foundation",
-  "Marketing, QA i rast",
+  "Brending",
+  "Web sajt i platforma",
+  "Marketing i sadržaj",
 ];
 
 type ComparisonTableProps = {
   period: BillingPeriod;
-  selectedTier: string | null;
-  onSelectTier?: (id: TierId) => void;
+  highlightedTier: TierId;
+  confirmedTierId: TierId | null;
+  onHighlightTier: (id: TierId) => void;
 };
 
 function Cell({
@@ -73,27 +74,16 @@ function Cell({
   );
 }
 
-/**
- * Interactive deliverable matrix: grouped by launch stage, filterable to
- * differences only, with the highlighted column dynamically synced to the
- * visitor's selected tier (defaulting to Pro).
- */
 export default function ComparisonTable({
   period,
-  selectedTier,
-  onSelectTier,
+  highlightedTier,
+  confirmedTierId,
+  onHighlightTier,
 }: ComparisonTableProps) {
   const [onlyDiffs, setOnlyDiffs] = useState(false);
 
-  const activeTierId: TierId =
-    selectedTier === "starter" ||
-    selectedTier === "pro" ||
-    selectedTier === "ultra"
-      ? selectedTier
-      : "pro";
-
   const activeAccent =
-    TIERS.find((t) => t.id === activeTierId)?.accent ?? "cyan";
+    TIERS.find((t) => t.id === highlightedTier)?.accent ?? "cyan";
 
   const visibleRows = useMemo(() => {
     if (!onlyDiffs) return COMPARISON;
@@ -114,7 +104,6 @@ export default function ComparisonTable({
 
   return (
     <div data-dv-accent={activeAccent} className="relative space-y-4">
-      {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs font-medium text-theme-muted">
           Prikazano{" "}
@@ -141,7 +130,6 @@ export default function ComparisonTable({
         </button>
       </div>
 
-      {/* Table shell matching Enigma IT card geometry (--surface-radius = 14px) */}
       <div className="relative overflow-x-auto rounded-[14px] border border-theme theme-card shadow-theme transition-theme">
         <span aria-hidden className="ui-card-hairline" />
         <table className="w-full min-w-[600px] border-collapse text-left">
@@ -154,7 +142,8 @@ export default function ComparisonTable({
                 Obim isporuke
               </th>
               {TIERS.map((tier) => {
-                const isActive = tier.id === activeTierId;
+                const isActive = tier.id === highlightedTier;
+                const calc = computePricing(tier, period);
                 return (
                   <th
                     key={tier.id}
@@ -167,8 +156,8 @@ export default function ComparisonTable({
                   >
                     <button
                       type="button"
-                      aria-pressed={selectedTier === tier.id}
-                      onClick={() => onSelectTier?.(tier.id)}
+                      aria-pressed={isActive}
+                      onClick={() => onHighlightTier(tier.id)}
                       className="group/col mx-auto flex cursor-pointer flex-col items-center gap-1 rounded-lg px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]"
                     >
                       <span className="flex items-center gap-1.5">
@@ -182,18 +171,15 @@ export default function ComparisonTable({
                         >
                           {tier.name}
                         </span>
-                        {selectedTier === tier.id ? (
+                        {confirmedTierId === tier.id ? (
                           <Check
                             aria-hidden
                             className="h-3.5 w-3.5 text-[var(--dv-accent)]"
                           />
                         ) : null}
                       </span>
-                      <span className="text-[11px] font-medium tabular-nums text-theme-muted">
-                        {formatEu(tier.oneTime)} €
-                        {tier.hasRetainer
-                          ? ` + ${formatEu(retainerMonthly(period))} €/mes`
-                          : ""}
+                      <span className="text-[11px] font-semibold tabular-nums text-theme-muted">
+                        {formatEu(calc.finalTotal)} €
                       </span>
                     </button>
                   </th>
@@ -226,7 +212,7 @@ export default function ComparisonTable({
                     </th>
                     {row.values.map((value, index) => {
                       const tier = TIERS[index];
-                      const isActive = tier.id === activeTierId;
+                      const isActive = tier.id === highlightedTier;
                       return (
                         <td
                           key={tier.id}
@@ -248,7 +234,6 @@ export default function ComparisonTable({
         </table>
       </div>
 
-      {/* Mobile-only scroll affordance */}
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-theme-muted sm:hidden">
         <MoveHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden />
         Prevuci za poređenje planova

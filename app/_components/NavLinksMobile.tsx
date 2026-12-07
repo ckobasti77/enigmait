@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
 import { navLinks } from "@/constants/navLinks";
-import { useSmoothScroll } from "./SmoothScrollProvider";
+import { useSmoothHomeNav, useSmoothScroll } from "./SmoothScrollProvider";
 import CtaButton from "@/components/ui/cta-button";
 import { LucideIcon, ArrowUpRight, ChevronDown } from "lucide-react";
 import clsx from "clsx";
@@ -53,6 +53,7 @@ const NavLinksMobile = ({
    *  opacity onto rows, and call unlockScroll before Lenis even exists. */
   const hasOpenedRef = useRef(false);
   const smoothScrollRef = useSmoothScroll();
+  const handleHomeClick = useSmoothHomeNav();
 
   const mainLinks = navLinks.filter((l) => !l.cta);
   const ctaLink = navLinks.find((l) => l.cta);
@@ -327,9 +328,17 @@ const NavLinksMobile = ({
                   ) : (
                     <Link
                       href={absPath(link.to)}
-                      onClick={() => {
-                        setCurrentDropdown(0);
-                        toggleNav();
+                      scroll={absPath(link.to) === "/" ? false : undefined}
+                      onClick={(event) => {
+                        const close = () => {
+                          setCurrentDropdown(0);
+                          toggleNav();
+                        };
+                        if (absPath(link.to) === "/") {
+                          handleHomeClick?.(event, close);
+                        } else {
+                          close();
+                        }
                       }}
                       className="group flex flex-1 items-center py-5"
                     >

@@ -1,127 +1,274 @@
-// DVision launch program - pricing model.
+// DVision Launch Program — single source of truth for pricing, deliverables,
+// comparison matrix, server-side order verification, and the 3 single-page PDFs.
 //
-// Single source of truth for every number on the /dvision page. The billing
-// toggle switches the marketing retainer between a 3-month launch sprint and a
-// 12-month partnership; the one-time branding fee never changes. Adjust the
-// constants here and the whole page (cards, table, totals, savings) follows.
+// Language: Serbian, Ekavica (mesec, cena, vrednost, poverenje).
 
-export const RETAINER_MONTHLY = 790;
+export const BRANDING_PRICE = 1500;
 
-// Launch sprint: the retainer's minimum commitment.
 export const LAUNCH_MONTHS = 3;
-export const LAUNCH_RETAINER = RETAINER_MONTHLY * LAUNCH_MONTHS; // 2.370
+export const LAUNCH_DISCOUNT_PERCENT = 10;
 
-// Yearly partnership: 12 months, 2 of them free.
 export const YEARLY_MONTHS = 12;
-export const YEARLY_FREE_MONTHS = 2;
-export const YEARLY_RETAINER = RETAINER_MONTHLY * (YEARLY_MONTHS - YEARLY_FREE_MONTHS); // 7.900
-export const YEARLY_EFFECTIVE_MONTHLY = Math.round(YEARLY_RETAINER / YEARLY_MONTHS); // 658
-export const YEARLY_SAVINGS = RETAINER_MONTHLY * YEARLY_MONTHS - YEARLY_RETAINER; // 1.580
-
-/** Yearly discount vs. paying month-to-month, rounded — the classic "17% off". */
-export const YEARLY_DISCOUNT_PERCENT = Math.round(
-  (1 - YEARLY_EFFECTIVE_MONTHLY / RETAINER_MONTHLY) * 100
-); // 17
+export const YEARLY_DISCOUNT_PERCENT = 20;
 
 export type BillingPeriod = "launch" | "yearly";
-
 export type TierId = "starter" | "pro" | "ultra";
-
-/** Per-tier accent color — a cool→premium ramp (sky → cyan → violet) that gives
-   each plan its own identity and nudges the eye up toward the larger plans. */
 export type AccentKey = "sky" | "cyan" | "violet";
+
+export interface CardFeatureItem {
+  label: string;
+  /** Optional nested bullet list (e.g. Marketing retainer channels or Launch Foundation items). */
+  subItems?: string[];
+  /** Emphasised carry-over row like "Sve iz Startera". */
+  carryOver?: boolean;
+}
+
+export interface PdfSection {
+  title: string;
+  items: string[];
+}
 
 export interface Tier {
   id: TierId;
   name: string;
   tagline: string;
+  goal: string;
   accent: AccentKey;
-  /** One-time branding + launch foundation fee. Never changes with the toggle. */
-  oneTime: number;
-  /** Whether this tier carries the marketing retainer. */
-  hasRetainer: boolean;
+  /** One-time branding fee (identical across all tiers). */
+  branding: number;
+  /** One-time website & web-platform fee. */
+  website: number;
+  /** Monthly marketing retainer rate (paid upfront for 3 or 12 months). */
+  marketingMonthly: number;
   badge?: string;
   featured?: boolean;
-  features: string[];
-  ctaLabel: string;
-  ctaHref: string;
+  cardFeatures: CardFeatureItem[];
+  pdfSections: PdfSection[];
+  pdfFile: string;
 }
 
 export const TIERS: Tier[] = [
   {
     id: "starter",
     name: "Starter",
-    tagline: "Ime, logo i sajt sa waitlistom — sve za početak, bez mesečne obaveze.",
+    tagline:
+      "Kompletan vizuelni identitet, one-page sajt za rani pristup plug-in-u i ciljani Reddit marketing.",
+    goal: "Postaviti prepoznatljiv brend, omogućiti prvim korisnicima direktan pre-launch pristup plug-in-u i pokrenuti rane organske prijave kroz Reddit zajednice.",
     accent: "sky",
-    oneTime: 2400,
-    hasRetainer: false,
-    features: [
-      "Naming: 2 predloga, 1 runda revizija",
-      "Provera kolizije žiga i domena",
-      "Logo i paleta boja",
-      "One-pager sajt + waitlist",
-      "Predaja završnih fajlova i smernica",
+    branding: BRANDING_PRICE,
+    website: 300,
+    marketingMonthly: 400,
+    cardFeatures: [
+      {
+        label: "Brending: razrada imena, logoa, palete boja i celokupnog vizuelnog stila",
+      },
+      {
+        label: "One-page sajt sa formom za rani (pre-launch) pristup plug-in-u",
+      },
+      {
+        label: "Kontakt forma za direktna pitanja i podršku korisnicima",
+      },
+      {
+        label: "Marketing retainer",
+        subItems: ["Reddit (ciljane SQL Server i developer zajednice)"],
+      },
     ],
-    ctaLabel: "Zakaži poziv",
-    ctaHref: "/contact",
+    pdfSections: [
+      {
+        title: "Brending",
+        items: [
+          "Razrada imena proizvoda",
+          "Dizajn logoa, palete boja i celokupnog vizuelnog stila brenda",
+          "Završni fajlovi spremni za web i proizvod",
+        ],
+      },
+      {
+        title: "Web sajt (One-page)",
+        items: [
+          "Jednostrana prezentacija plug-in-a prilagođena tehničkoj publici",
+          "Forma za pre-launch (rani) pristup plug-in-u za zainteresovane korisnike",
+          "Kontakt forma na dnu stranice za direktnu komunikaciju",
+        ],
+      },
+      {
+        title: "Marketing (mesečni retainer)",
+        items: [
+          "Ciljani Reddit marketing i prisustvo u relevantnim SQL Server i developerskim zajednicama",
+          "Prikupljanje prvih korisnika i ranih povratnih informacija",
+        ],
+      },
+    ],
+    pdfFile: "/assets/downloads/dvision-starter.pdf",
   },
   {
     id: "pro",
     name: "Pro",
-    tagline: "Launch program: brending, sajt i marketing retainer — sve što pokreće proizvod.",
+    tagline:
+      "Sve iz Startera + custom Docs admin panel, Changelog, Newsletter/Blog, demo video i 4 developerska kanala.",
+    goal: "Izgraditi tehnički jaku web osnovu koju vaš tim samostalno dopunjava (dokumentacija sa kodom, changelog, blog i demo) i otvoriti četiri kanala za stabilan priliv korisnika.",
     accent: "cyan",
-    oneTime: 3100,
-    hasRetainer: true,
+    branding: BRANDING_PRICE,
+    website: 1000,
+    marketingMonthly: 800,
     featured: true,
     badge: "Preporučeno",
-    features: [
-      "Sve iz Startera",
-      "Naming: 3 predloga, 2 runde revizija",
-      "In-product terminologija (meni, prozori, installer, EULA)",
-      "Launch foundation: changelog, docs i demo",
-      "Marketing retainer: Reddit, HN, newsletteri, X/Bluesky, GitHub",
-      "Beta ops (talasi po 3–5) + founder voice ghostwriting",
+    cardFeatures: [
+      {
+        label: "Sve iz Startera",
+        carryOver: true,
+      },
+      {
+        label: "Launch Foundation",
+        subItems: [
+          "Custom Docs admin panel — samostalno kreiranje stranica sa blokovima koda i detaljnim objašnjenjima",
+          "Changelog i posebna Newsletter / Blog stranica na sajtu",
+        ],
+      },
+      {
+        label: "Demo video plug-in-a",
+      },
+      {
+        label: "Marketing retainer",
+        subItems: ["Reddit", "Hacker News", "X", "Discord zajednice"],
+      },
     ],
-    ctaLabel: "Zakaži poziv",
-    ctaHref: "/contact",
+    pdfSections: [
+      {
+        title: "Brending",
+        items: [
+          "Sve iz Startera — kompletna razrada imena, logoa, palete boja i vizuelnog stila",
+          "Prilagođavanje vizuelnog jezika tehničkoj dokumentaciji i komunikaciji",
+        ],
+      },
+      {
+        title: "Web sajt i Launch Foundation",
+        items: [
+          "Sve iz Startera (prezentacija, forma za rani pristup i kontakt forma)",
+          "Custom Docs admin panel — vaš tim samostalno kreira i uređuje tehničke stranice, uputstva i blokove koda",
+          "Changelog i posebna Newsletter / Blog sekcija na sajtu",
+          "Demo video plug-in-a integrisan na sajtu",
+        ],
+      },
+      {
+        title: "Marketing (mesečni retainer)",
+        items: [
+          "Reddit — ciljane SQL Server i DBA zajednice",
+          "Hacker News — tehničko pozicioniranje i launch objave",
+          "X — redovno prisustvo i komunikacija sa developer publikom",
+          "Discord zajednice — direktno uključivanje u relevantne grupe",
+        ],
+      },
+    ],
+    pdfFile: "/assets/downloads/dvision-pro.pdf",
   },
   {
     id: "ultra",
     name: "Ultra",
-    tagline: "Sve iz Pro + QA, brand book i PR — kompletan paket za launch i nakon njega.",
+    tagline:
+      "Sve iz Pro + sopstvena Community platforma na sajtu, SEO optimizacija i puna video i social produkcija.",
+    goal: "Izgraditi sopstveni ekosistem oko proizvoda — aktivnu zajednicu direktno na sajtu, organski SEO kanal i redovnu multi-kanalnu produkciju sadržaja za dugoročan rast.",
     accent: "violet",
+    branding: BRANDING_PRICE,
+    website: 1500,
+    marketingMonthly: 1000,
     badge: "Najveća vrednost",
-    oneTime: 3900,
-    hasRetainer: true,
-    features: [
-      "Sve iz Pro",
-      "Profesionalni QA (ručni + automatizovani)",
-      "Brand book",
-      "YouTube kanal + SEO/comparison stranice",
-      "Retainer pokriva PR, evente i pricing strategy",
-      "Public QA report kao launch sadržaj",
+    cardFeatures: [
+      {
+        label: "Sve iz Pro",
+        carryOver: true,
+      },
+      {
+        label: "Community platforma direktno na vašem sajtu",
+      },
+      {
+        label: "SEO optimizacija (tehnički SEO + organski rast)",
+      },
+      {
+        label: "YouTube i društvene mreže (YouTube, TikTok, Instagram, Facebook)",
+      },
+      {
+        label: "Produkcija sadržaja svake nedelje",
+        subItems: [
+          "3 statične objave nedeljno",
+          "1 dinamični video sadržaj nedeljno",
+        ],
+      },
     ],
-    ctaLabel: "Zakaži poziv",
-    ctaHref: "/contact",
+    pdfSections: [
+      {
+        title: "Brending",
+        items: [
+          "Kompletan brend sistem (ime, logo, paleta boja, vizuelni stil) prilagođen web platformi, videu i društvenim mrežama",
+        ],
+      },
+      {
+        title: "Web sajt, Docs i Community platforma",
+        items: [
+          "Sve iz Pro paketa (pre-launch forma, Custom Docs admin panel za blokove koda, Changelog, Blog/Newsletter i Demo video)",
+          "Community platforma ugrađena na sajtu — prostor za diskusije, predloge i direktnu razmenu sa korisnicima",
+          "Tehnička i sadržajna SEO optimizacija sajta",
+        ],
+      },
+      {
+        title: "Marketing i produkcija sadržaja (mesečni retainer)",
+        items: [
+          "Svi Pro kanali: Reddit, Hacker News, X i Discord zajednice",
+          "Pokretanje i vođenje kanala: YouTube, TikTok, Instagram i Facebook",
+          "Redovna nedeljna produkcija: 3 statične objave + 1 dinamični video sadržaj nedeljno",
+        ],
+      },
+    ],
+    pdfFile: "/assets/downloads/dvision-ultra.pdf",
   },
 ];
 
-/** Retainer total for the selected billing period. */
-export function retainerTotal(period: BillingPeriod): number {
-  return period === "launch" ? LAUNCH_RETAINER : YEARLY_RETAINER;
+export interface PricingBreakdown {
+  months: number;
+  discountPercent: number;
+  branding: number;
+  website: number;
+  marketingMonthly: number;
+  marketingTotal: number;
+  baseTotal: number;
+  savings: number;
+  finalTotal: number;
 }
 
-/** Effective monthly retainer rate shown for the selected period. */
-export function retainerMonthly(period: BillingPeriod): number {
-  return period === "launch" ? RETAINER_MONTHLY : YEARLY_EFFECTIVE_MONTHLY;
+export function periodMonths(period: BillingPeriod): number {
+  return period === "yearly" ? YEARLY_MONTHS : LAUNCH_MONTHS;
 }
 
-/** Full commitment total for a tier under the selected period. */
-export function tierTotal(tier: Tier, period: BillingPeriod): number {
-  return tier.oneTime + (tier.hasRetainer ? retainerTotal(period) : 0);
+export function periodDiscount(period: BillingPeriod): number {
+  return period === "yearly" ? YEARLY_DISCOUNT_PERCENT : LAUNCH_DISCOUNT_PERCENT;
 }
 
-/** Serbian number format: 5470 -> "5.470". */
+/** Deterministic price computation used by both UI cards and server actions. */
+export function computePricing(tier: Tier, period: BillingPeriod): PricingBreakdown {
+  const months = periodMonths(period);
+  const discountPercent = periodDiscount(period);
+  const marketingTotal = tier.marketingMonthly * months;
+  const baseTotal = tier.branding + tier.website + marketingTotal;
+  const finalTotal = Math.round(baseTotal * (1 - discountPercent / 100));
+  const savings = baseTotal - finalTotal;
+
+  return {
+    months,
+    discountPercent,
+    branding: tier.branding,
+    website: tier.website,
+    marketingMonthly: tier.marketingMonthly,
+    marketingTotal,
+    baseTotal,
+    savings,
+    finalTotal,
+  };
+}
+
+export function getTierById(id: string): Tier | undefined {
+  return TIERS.find((t) => t.id === id);
+}
+
+/** Serbian number format: 5400 -> "5.400". */
 export function formatEu(value: number): string {
   return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
@@ -136,9 +283,9 @@ export function meseci(n: number): string {
 }
 
 export type ComparisonCategory =
-  | "Brending i identitet"
-  | "Launch foundation"
-  | "Marketing, QA i rast";
+  | "Brending"
+  | "Web sajt i platforma"
+  | "Marketing i sadržaj";
 
 export interface ComparisonRow {
   category: ComparisonCategory;
@@ -149,68 +296,58 @@ export interface ComparisonRow {
 
 export const COMPARISON: ComparisonRow[] = [
   {
-    category: "Brending i identitet",
-    label: "Naming: predlozi / runde revizija",
-    values: ["2 / 1", "3 / 2", "3 / 2"],
-  },
-  {
-    category: "Brending i identitet",
-    label: "Provera kolizije žiga i domena",
+    category: "Brending",
+    label: "Ime, logo, paleta boja i vizuelni stil",
     values: [true, true, true],
   },
   {
-    category: "Brending i identitet",
-    label: "Logo i paleta boja",
+    category: "Web sajt i platforma",
+    label: "One-page sajt + forma za pre-launch pristup + kontakt",
     values: [true, true, true],
   },
   {
-    category: "Brending i identitet",
-    label: "Brand book",
-    values: [false, false, true],
-  },
-  {
-    category: "Brending i identitet",
-    label: "In-product terminologija (meni, installer, EULA)",
+    category: "Web sajt i platforma",
+    label: "Custom Docs admin panel (stranice + blokovi koda)",
     values: [false, true, true],
   },
   {
-    category: "Launch foundation",
-    label: "One-pager sajt + waitlist",
-    values: [true, true, true],
-  },
-  {
-    category: "Launch foundation",
-    label: "Changelog i dokumentacija",
+    category: "Web sajt i platforma",
+    label: "Changelog i Newsletter / Blog sekcija",
     values: [false, true, true],
   },
   {
-    category: "Launch foundation",
+    category: "Web sajt i platforma",
     label: "Demo video plug-in-a",
     values: [false, true, true],
   },
   {
-    category: "Marketing, QA i rast",
-    label: "Marketing retainer (kanali)",
-    values: [false, true, true],
-  },
-  {
-    category: "Marketing, QA i rast",
-    label: "Beta ops + founder voice",
-    values: [false, true, true],
-  },
-  {
-    category: "Marketing, QA i rast",
-    label: "Profesionalni QA",
-    values: [false, "aneks", "uključen"],
-  },
-  {
-    category: "Marketing, QA i rast",
-    label: "YouTube kanal + SEO stranice",
+    category: "Web sajt i platforma",
+    label: "Community platforma na sajtu",
     values: [false, false, true],
   },
   {
-    category: "Marketing, QA i rast",
-    label: "PR / eventi / pricing strategy",
+    category: "Web sajt i platforma",
+    label: "SEO optimizacija",
+    values: [false, false, true],
+  },
+  {
+    category: "Marketing i sadržaj",
+    label: "Reddit marketing",
+    values: [true, true, true],
+  },
+  {
+    category: "Marketing i sadržaj",
+    label: "Hacker News, X i Discord zajednice",
+    values: [false, true, true],
+  },
+  {
+    category: "Marketing i sadržaj",
+    label: "YouTube, TikTok, Instagram i Facebook",
+    values: [false, false, true],
+  },
+  {
+    category: "Marketing i sadržaj",
+    label: "Nedeljna produkcija (3 statične + 1 dinamični video)",
     values: [false, false, true],
   },
 ];

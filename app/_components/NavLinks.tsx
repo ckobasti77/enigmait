@@ -9,6 +9,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import ServicesDropdown from "./ServicesDropdown";
 import { useLanguage } from "./LanguageProvider";
+import { useSmoothHomeNav } from "./SmoothScrollProvider";
 
 import { LucideIcon } from "lucide-react";
 
@@ -54,6 +55,7 @@ const pillLinks = navLinks.filter((link) => !link.cta) as NavLink[];
 const NavLinks = ({ currentDropdown, setCurrentDropdown }: NavLinksProps) => {
   const pathname = usePathname();
   const { locale } = useLanguage();
+  const handleHomeClick = useSmoothHomeNav();
 
   const rootRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
@@ -222,6 +224,12 @@ const NavLinks = ({ currentDropdown, setCurrentDropdown }: NavLinksProps) => {
             >
               <Link
                 href={absPath(link.labelTo ?? link.to)}
+                scroll={absPath(link.labelTo ?? link.to) === "/" ? false : undefined}
+                onClick={
+                  absPath(link.labelTo ?? link.to) === "/"
+                    ? (event) => handleHomeClick?.(event, closeDropdown)
+                    : undefined
+                }
                 aria-current={isCurrent ? "page" : undefined}
                 style={{ fontFamily: "var(--font-aeonik)" }}
                 className={clsx(
