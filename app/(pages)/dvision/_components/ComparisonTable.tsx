@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useMemo, useState } from "react";
-import { Check, Minus, MoveHorizontal, SlidersHorizontal } from "lucide-react";
+import { Check, Minus, SlidersHorizontal } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -74,6 +74,13 @@ function Cell({
   );
 }
 
+/**
+ * Responsive deliverable comparison:
+ * - Mobile (< md): clean 3-tab tier switcher with stacked category cards (zero
+ *   horizontal scroll glitches or sticky-column overlaps).
+ * - Desktop (md+): full 3-column comparison table with interactive tier header
+ *   selection and "Prikaži samo razlike" filter.
+ */
 export default function ComparisonTable({
   period,
   highlightedTier,
@@ -82,8 +89,11 @@ export default function ComparisonTable({
 }: ComparisonTableProps) {
   const [onlyDiffs, setOnlyDiffs] = useState(false);
 
-  const activeAccent =
-    TIERS.find((t) => t.id === highlightedTier)?.accent ?? "cyan";
+  const activeTierIndex = Math.max(
+    0,
+    TIERS.findIndex((t) => t.id === highlightedTier)
+  );
+  const activeTier = TIERS[activeTierIndex] ?? TIERS[1];
 
   const visibleRows = useMemo(() => {
     if (!onlyDiffs) return COMPARISON;
@@ -103,7 +113,8 @@ export default function ComparisonTable({
   );
 
   return (
-    <div data-dv-accent={activeAccent} className="relative space-y-4">
+    <div data-dv-accent={activeTier.accent} className="relative space-y-4">
+      {/* Shared toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs font-medium text-theme-muted">
           Prikazano{" "}
@@ -130,19 +141,109 @@ export default function ComparisonTable({
         </button>
       </div>
 
-      <div className="relative overflow-x-auto rounded-[14px] border border-theme theme-card shadow-theme transition-theme">
+      {/* MOBILE VIEW (< md): native tier tabs + stacked list (no horizontal scroll!) */}
+      <div className="space-y-4 md:hidden">
+        <div
+          role="tablist"
+          aria-label="Izaberi paket za pregled stavki"
+          className="grid grid-cols-3 gap-1.5 rounded-[14px] border border-theme theme-card-muted p-1.5"
+        >
+          {TIERS.map((tier) => {
+            const active = tier.id === activeTier.id;
+            const calc = computePricing(tier, period);
+            return (
+              <button
+                key={tier.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                data-dv-accent={tier.accent}
+                onClick={() => onHighlightTier(tier.id)}
+                className={cn(
+                  "flex min-h-[54px] cursor-pointer flex-col items-center justify-center rounded-[10px] border px-2 py-2 text-center transition-colors",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dv-accent)]",
+                  active
+                    ? "border-[var(--dv-accent-ring)] bg-[var(--dv-accent-soft)]"
+                    : "border-transparent bg-transparent hover:bg-muted/40"
+                )}
+              >
+                <span className="flex items-center gap-1">
+                  <span
+                    className={cn(
+                      "font-display text-xs font-bold tracking-[0.04em]",
+                      active ? "text-[var(--dv-accent)]" : "text-theme-primary"
+                    )}
+                  >
+                    {tier.name}
+                  </span>
+                  {confirmedTierId === tier.id ? (
+                    <Check
+                      aria-hidden
+                      className="h-3 w-3 text-[var(--dv-accent)]"
+                    />
+                  ) : null}
+                </span>
+                <span className="mt-0.5 text-[11px] font-semibold tabular-nums text-theme-muted">
+                  {formatEu(calc.finalTotal)} €
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          role="tabpanel"
+          className="relative overflow-hidden rounded-[14px] border border-theme theme-card shadow-theme"
+        >
+          <span aria-hidden className="ui-card-hairline" />
+          {grouped.map((group) => (
+            <div key={group.category} className="border-b border-theme/60 last:border-b-0">
+              <div className="bg-muted/40 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-theme-primary">
+                {group.category}
+              </div>
+              <ul className="divide-y divide-border/45">
+                {group.rows.map((row) => {
+                  const val = row.values[activeTierIndex];
+                  const included = val !== false;
+                  return (
+                    <li
+                      key={row.label}
+                      className="flex items-center justify-between gap-3 px-4 py-3"
+                    >
+                      <span
+                        className={cn(
+                          "text-sm leading-snug",
+                          included ? "text-theme-primary" : "text-theme-muted/65"
+                        )}
+                      >
+                        {row.label}
+                      </span>
+                      <span className="shrink-0">
+                        <Cell value={val} highlighted={included} />
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* DESKTOP VIEW (md+): full 3-column comparison table */}
+      <div className="relative hidden overflow-hidden rounded-[14px] border border-theme theme-card shadow-theme transition-theme md:block">
         <span aria-hidden className="ui-card-hairline" />
-        <table className="w-full min-w-[600px] border-collapse text-left">
+        <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-theme">
               <th
                 scope="col"
-                className="sticky left-0 z-20 bg-card px-4 py-4 align-bottom text-[11px] font-semibold uppercase tracking-[0.18em] text-theme-muted sm:px-6"
+                className="px-6 py-4 align-bottom text-[11px] font-semibold uppercase tracking-[0.18em] text-theme-muted"
               >
                 Obim isporuke
               </th>
               {TIERS.map((tier) => {
-                const isActive = tier.id === highlightedTier;
+                const isActive = tier.id === activeTier.id;
                 const calc = computePricing(tier, period);
                 return (
                   <th
@@ -150,7 +251,7 @@ export default function ComparisonTable({
                     scope="col"
                     data-dv-accent={tier.accent}
                     className={cn(
-                      "px-3 py-4 text-center align-bottom transition-colors sm:px-4",
+                      "w-[150px] px-4 py-4 text-center align-bottom transition-colors lg:w-[175px]",
                       isActive && "bg-[var(--dv-accent-soft)]"
                     )}
                   >
@@ -194,7 +295,7 @@ export default function ComparisonTable({
                   <th
                     colSpan={4}
                     scope="colgroup"
-                    className="sticky left-0 z-10 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-theme-primary sm:px-6"
+                    className="px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-theme-primary"
                   >
                     {group.category}
                   </th>
@@ -206,19 +307,19 @@ export default function ComparisonTable({
                   >
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 bg-card px-4 py-3.5 text-sm font-normal text-theme-muted sm:px-6"
+                      className="px-6 py-3.5 text-sm font-normal text-theme-muted"
                     >
                       {row.label}
                     </th>
                     {row.values.map((value, index) => {
                       const tier = TIERS[index];
-                      const isActive = tier.id === highlightedTier;
+                      const isActive = tier.id === activeTier.id;
                       return (
                         <td
                           key={tier.id}
                           data-dv-accent={tier.accent}
                           className={cn(
-                            "px-3 py-3.5 text-center align-middle transition-colors sm:px-4",
+                            "px-4 py-3.5 text-center align-middle transition-colors",
                             isActive && "bg-[var(--dv-accent-soft)]"
                           )}
                         >
@@ -233,11 +334,6 @@ export default function ComparisonTable({
           </tbody>
         </table>
       </div>
-
-      <p className="flex items-center justify-center gap-1.5 text-center text-xs text-theme-muted sm:hidden">
-        <MoveHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden />
-        Prevuci za poređenje planova
-      </p>
     </div>
   );
 }

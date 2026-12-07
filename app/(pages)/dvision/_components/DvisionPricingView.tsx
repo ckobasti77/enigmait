@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { CheckCircle2, Lock, Sparkles } from "lucide-react";
+import { CheckCircle2, Lock } from "lucide-react";
 
 import AutoTypingConsole from "@/components/ui/auto-typing-console";
 
@@ -193,11 +193,8 @@ export default function DvisionPricingView({
               <BillingToggle value={period} onChange={setPeriod} />
               <div className="min-h-[1.75rem]" aria-live="polite">
                 {period === "yearly" ? (
-                  <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--dv-accent-ring)] bg-[var(--dv-accent-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--dv-accent)]">
-                    <Sparkles aria-hidden className="h-3.5 w-3.5" />
-                    <span>
-                      Godišnji paket ({YEARLY_MONTHS} meseci) · −{YEARLY_DISCOUNT_PERCENT}% na ceo iznos
-                    </span>
+                  <p className="inline-flex items-center rounded-full border border-[var(--dv-accent-ring)] bg-[var(--dv-accent-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--dv-accent)]">
+                    Godišnji paket ({YEARLY_MONTHS} meseci) · −{YEARLY_DISCOUNT_PERCENT}% na ceo iznos
                   </p>
                 ) : (
                   <p className="text-xs font-medium text-theme-muted">

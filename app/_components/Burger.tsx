@@ -18,20 +18,24 @@ const Burger = ({ navOpen, toggleNav }: BurgerProps) => {
     >
       <span
         className={clsx(
-          "block h-[2px] w-6 rounded-full bg-[var(--text-primary)] transition-all duration-300 ease-in-out origin-center",
-          navOpen && "translate-y-[8px] rotate-45"
+          "block h-[2px] w-6 rounded-full transition-all duration-300 ease-in-out origin-center",
+          navOpen
+            ? "translate-y-[8px] rotate-45 bg-white"
+            : "bg-[var(--text-primary)]"
         )}
       />
       <span
         className={clsx(
-          "block h-[2px] rounded-full bg-[var(--text-primary)] transition-all duration-300 ease-in-out origin-center",
-          navOpen ? "w-0 opacity-0" : "w-4"
+          "block h-[2px] rounded-full transition-all duration-300 ease-in-out origin-center",
+          navOpen ? "w-0 bg-white opacity-0" : "w-4 bg-[var(--text-primary)]"
         )}
       />
       <span
         className={clsx(
-          "block h-[2px] w-6 rounded-full bg-[var(--text-primary)] transition-all duration-300 ease-in-out origin-center",
-          navOpen && "-translate-y-[8px] -rotate-45"
+          "block h-[2px] w-6 rounded-full transition-all duration-300 ease-in-out origin-center",
+          navOpen
+            ? "-translate-y-[8px] -rotate-45 bg-white"
+            : "bg-[var(--text-primary)]"
         )}
       />
     </button>

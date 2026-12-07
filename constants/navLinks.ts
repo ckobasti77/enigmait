@@ -70,11 +70,6 @@ export const navLinks = [
   },
   {
     id: 4,
-    to: "/novosti",
-    text: 'Novosti',
-  },
-  {
-    id: 5,
     to: "/contact",
     text: 'Kontakt',
     cta: true,

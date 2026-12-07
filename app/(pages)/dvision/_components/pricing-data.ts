@@ -52,48 +52,59 @@ export const TIERS: Tier[] = [
     id: "starter",
     name: "Starter",
     tagline:
-      "Kompletan vizuelni identitet, one-page sajt za rani pristup plug-in-u i ciljani Reddit marketing.",
-    goal: "Postaviti prepoznatljiv brend, omogućiti prvim korisnicima direktan pre-launch pristup plug-in-u i pokrenuti rane organske prijave kroz Reddit zajednice.",
+      "Kompletan vizuelni identitet, one-page sajt sa SEO i Generative AI optimizacijom i ciljani Reddit marketing.",
+    goal: "Postaviti prepoznatljiv brend, obezbediti vidljivost na Google-u i AI pretragama, omogućiti prvim korisnicima direktan pre-launch pristup plug-in-u i pokrenuti rane organske prijave kroz Reddit zajednice.",
     accent: "sky",
     branding: BRANDING_PRICE,
     website: 300,
     marketingMonthly: 400,
     cardFeatures: [
       {
-        label: "Brending: razrada imena, logoa, palete boja i celokupnog vizuelnog stila",
+        label: "Brending sistem",
+        subItems: [
+          "Razrada imena proizvoda, dizajna logoa, palete boja i tipografije",
+          "Celokupan vizuelni stil i završni fajlovi spremni za web i plug-in",
+        ],
       },
       {
-        label: "One-page sajt sa formom za rani (pre-launch) pristup plug-in-u",
+        label: "One-page sajt za pre-launch",
+        subItems: [
+          "Forma za rani (pre-launch) pristup plug-in-u",
+          "Kontakt forma za direktna pitanja korisnika",
+        ],
       },
       {
-        label: "Kontakt forma za direktna pitanja i podršku korisnicima",
+        label: "SEO i Generative AI optimizacija (GEO)",
+        subItems: [
+          "Tehnički SEO, meta struktura i schema podaci za Google",
+          "Strukturiranje sadržaja za preporuke u AI alatima (ChatGPT, Perplexity, Claude)",
+        ],
       },
       {
         label: "Marketing retainer",
-        subItems: ["Reddit (ciljane SQL Server i developer zajednice)"],
+        subItems: ["Reddit (ciljane SQL Server, DBA i developer zajednice)"],
       },
     ],
     pdfSections: [
       {
         title: "Brending",
         items: [
-          "Razrada imena proizvoda",
-          "Dizajn logoa, palete boja i celokupnog vizuelnog stila brenda",
-          "Završni fajlovi spremni za web i proizvod",
+          "Razrada imena proizvoda, dizajna logoa, palete boja i tipografije",
+          "Celokupan vizuelni stil brenda i završni fajlovi spremni za web i proizvod",
         ],
       },
       {
-        title: "Web sajt (One-page)",
+        title: "Web sajt, SEO i Generative AI optimizacija (GEO)",
         items: [
           "Jednostrana prezentacija plug-in-a prilagođena tehničkoj publici",
-          "Forma za pre-launch (rani) pristup plug-in-u za zainteresovane korisnike",
-          "Kontakt forma na dnu stranice za direktnu komunikaciju",
+          "Forma za pre-launch (rani) pristup plug-in-u i kontakt forma na dnu stranice",
+          "Tehnički SEO i Generative AI optimizacija (GEO) — vidljivost na Google-u i AI pretragama (ChatGPT, Perplexity, Claude)",
         ],
       },
       {
         title: "Marketing (mesečni retainer)",
         items: [
-          "Ciljani Reddit marketing i prisustvo u relevantnim SQL Server i developerskim zajednicama",
+          "Ciljani Reddit marketing i prisustvo u relevantnim SQL Server, DBA i developerskim zajednicama",
           "Prikupljanje prvih korisnika i ranih povratnih informacija",
         ],
       },
@@ -114,48 +125,54 @@ export const TIERS: Tier[] = [
     badge: "Preporučeno",
     cardFeatures: [
       {
-        label: "Sve iz Startera",
+        label: "Sve iz Startera (uključujući SEO i GEO)",
         carryOver: true,
       },
       {
-        label: "Launch Foundation",
+        label: "Launch Foundation (Custom web platforma)",
         subItems: [
-          "Custom Docs admin panel — samostalno kreiranje stranica sa blokovima koda i detaljnim objašnjenjima",
-          "Changelog i posebna Newsletter / Blog stranica na sajtu",
+          "Custom Docs admin panel — samostalno kreiranje tehničkih stranica, uputstava i blokova koda",
+          "Changelog sistem za strukturirano praćenje verzija i izmena plug-in-a",
+          "Newsletter / Blog sekcija — posebna stranica za tehničke članke, vodiče i najave",
         ],
       },
       {
-        label: "Demo video plug-in-a",
+        label: "Demo video plug-in-a — jasna video prezentacija ključnih funkcionalnosti",
       },
       {
-        label: "Marketing retainer",
-        subItems: ["Reddit", "Hacker News", "X", "Discord zajednice"],
+        label: "Marketing retainer (4 kanala + mesečni plan objava)",
+        subItems: [
+          "Reddit (SQL Server i DBA zajednice)",
+          "Hacker News (tehničko pozicioniranje i launch objave)",
+          "X (kontinuirana komunikacija sa developer publikom)",
+          "Discord zajednice (direktno uključivanje u relevantne grupe)",
+        ],
       },
     ],
     pdfSections: [
       {
         title: "Brending",
         items: [
-          "Sve iz Startera — kompletna razrada imena, logoa, palete boja i vizuelnog stila",
-          "Prilagođavanje vizuelnog jezika tehničkoj dokumentaciji i komunikaciji",
+          "Sve iz Startera — kompletna razrada imena, logoa, palete boja, tipografije i vizuelnog stila",
+          "Vizuelni jezik prilagođen tehničkoj dokumentaciji, blogu i video komunikaciji",
         ],
       },
       {
-        title: "Web sajt i Launch Foundation",
+        title: "Web platforma i Launch Foundation",
         items: [
-          "Sve iz Startera (prezentacija, forma za rani pristup i kontakt forma)",
-          "Custom Docs admin panel — vaš tim samostalno kreira i uređuje tehničke stranice, uputstva i blokove koda",
-          "Changelog i posebna Newsletter / Blog sekcija na sajtu",
-          "Demo video plug-in-a integrisan na sajtu",
+          "Sve iz Startera (pre-launch forma, kontakt, tehnički SEO i Generative AI optimizacija)",
+          "Custom Docs admin panel — vaš tim samostalno kreira i uređuje stranice sa blokovima koda i detaljnim objašnjenjima",
+          "Changelog sistem za praćenje verzija i posebna Newsletter / Blog stranica na sajtu",
+          "Demo video plug-in-a — produkcija i integracija na sajtu",
         ],
       },
       {
-        title: "Marketing (mesečni retainer)",
+        title: "Marketing (mesečni retainer · 4 kanala)",
         items: [
           "Reddit — ciljane SQL Server i DBA zajednice",
           "Hacker News — tehničko pozicioniranje i launch objave",
           "X — redovno prisustvo i komunikacija sa developer publikom",
-          "Discord zajednice — direktno uključivanje u relevantne grupe",
+          "Discord zajednice — direktno uključivanje i građenje poverenja u grupama",
         ],
       },
     ],
@@ -165,8 +182,8 @@ export const TIERS: Tier[] = [
     id: "ultra",
     name: "Ultra",
     tagline:
-      "Sve iz Pro + sopstvena Community platforma na sajtu, SEO optimizacija i puna video i social produkcija.",
-    goal: "Izgraditi sopstveni ekosistem oko proizvoda — aktivnu zajednicu direktno na sajtu, organski SEO kanal i redovnu multi-kanalnu produkciju sadržaja za dugoročan rast.",
+      "Sve iz Pro + custom community platforma, pokretanje svih video/social mreža i redovna nedeljna produkcija sadržaja.",
+    goal: "Izgraditi sopstveni ekosistem oko proizvoda — aktivnu custom community platformu, prisustvo na svim ključnim video i društvenim mrežama i redovnu nedeljnu produkciju za dugoročan rast.",
     accent: "violet",
     branding: BRANDING_PRICE,
     website: 1500,
@@ -174,47 +191,57 @@ export const TIERS: Tier[] = [
     badge: "Najveća vrednost",
     cardFeatures: [
       {
-        label: "Sve iz Pro",
+        label: "Sve iz Pro (uključujući SEO, GEO, Docs admin i 4 kanala)",
         carryOver: true,
       },
       {
-        label: "Community platforma direktno na vašem sajtu",
-      },
-      {
-        label: "SEO optimizacija (tehnički SEO + organski rast)",
-      },
-      {
-        label: "YouTube i društvene mreže (YouTube, TikTok, Instagram, Facebook)",
-      },
-      {
-        label: "Produkcija sadržaja svake nedelje",
+        label: "Custom community platforma",
         subItems: [
-          "3 statične objave nedeljno",
-          "1 dinamični video sadržaj nedeljno",
+          "Diskusije, tehnička Q&A sekcija i direktna razmena iskustava korisnika",
+          "Predlozi funkcionalnosti, prijave bagova i glasanje zajednice",
+          "Povezanost sa dokumentacijom i najavama novih verzija",
         ],
+      },
+      {
+        label: "YouTube i društvene mreže (pokretanje i vođenje)",
+        subItems: [
+          "YouTube kanal (tehnički tutorijali, prikazi rada i kratki klipovi)",
+          "TikTok, Instagram i Facebook (vizuelno i video prisustvo brenda)",
+        ],
+      },
+      {
+        label: "Redovna nedeljna produkcija sadržaja",
+        subItems: [
+          "3 statične objave nedeljno (dizajn + tekst prilagođen svakoj mreži)",
+          "1 dinamični video sadržaj nedeljno (scenario, montaža i objavljivanje)",
+        ],
+      },
+      {
+        label: "Mesečni pregled rezultata i optimizacija sadržaja po kanalima",
       },
     ],
     pdfSections: [
       {
         title: "Brending",
         items: [
-          "Kompletan brend sistem (ime, logo, paleta boja, vizuelni stil) prilagođen web platformi, videu i društvenim mrežama",
+          "Kompletan brend sistem (ime, logo, paleta, tipografija, vizuelni stil) prilagođen web platformi, videu i društvenim mrežama",
         ],
       },
       {
-        title: "Web sajt, Docs i Community platforma",
+        title: "Web platforma i Custom community platforma",
         items: [
-          "Sve iz Pro paketa (pre-launch forma, Custom Docs admin panel za blokove koda, Changelog, Blog/Newsletter i Demo video)",
-          "Community platforma ugrađena na sajtu — prostor za diskusije, predloge i direktnu razmenu sa korisnicima",
-          "Tehnička i sadržajna SEO optimizacija sajta",
+          "Sve iz Pro paketa (pre-launch forma, SEO i GEO, Custom Docs admin panel za blokove koda, Changelog, Blog/Newsletter i Demo video)",
+          "Custom community platforma — diskusije, tehnička Q&A sekcija, predlozi funkcionalnosti, prijave bagova i glasanje zajednice",
+          "Strukturirana povezanost zajednice sa dokumentacijom i novim verzijama plug-in-a",
         ],
       },
       {
-        title: "Marketing i produkcija sadržaja (mesečni retainer)",
+        title: "Marketing, mreže i nedeljna produkcija (mesečni retainer)",
         items: [
           "Svi Pro kanali: Reddit, Hacker News, X i Discord zajednice",
           "Pokretanje i vođenje kanala: YouTube, TikTok, Instagram i Facebook",
-          "Redovna nedeljna produkcija: 3 statične objave + 1 dinamični video sadržaj nedeljno",
+          "Nedeljna produkcija: 3 statične objave (dizajn + copy) + 1 dinamični video sadržaj (scenario, montaža, objava)",
+          "Mesečni pregled učinka po kanalima i optimizacija tema i formata",
         ],
       },
     ],
@@ -297,12 +324,17 @@ export interface ComparisonRow {
 export const COMPARISON: ComparisonRow[] = [
   {
     category: "Brending",
-    label: "Ime, logo, paleta boja i vizuelni stil",
+    label: "Ime, logo, paleta boja, tipografija i vizuelni stil",
     values: [true, true, true],
   },
   {
     category: "Web sajt i platforma",
     label: "One-page sajt + forma za pre-launch pristup + kontakt",
+    values: [true, true, true],
+  },
+  {
+    category: "Web sajt i platforma",
+    label: "SEO i Generative AI optimizacija (GEO)",
     values: [true, true, true],
   },
   {
@@ -322,12 +354,7 @@ export const COMPARISON: ComparisonRow[] = [
   },
   {
     category: "Web sajt i platforma",
-    label: "Community platforma na sajtu",
-    values: [false, false, true],
-  },
-  {
-    category: "Web sajt i platforma",
-    label: "SEO optimizacija",
+    label: "Custom community platforma (diskusije, Q&A, glasanje)",
     values: [false, false, true],
   },
   {
@@ -348,6 +375,11 @@ export const COMPARISON: ComparisonRow[] = [
   {
     category: "Marketing i sadržaj",
     label: "Nedeljna produkcija (3 statične + 1 dinamični video)",
+    values: [false, false, true],
+  },
+  {
+    category: "Marketing i sadržaj",
+    label: "Mesečni pregled rezultata i optimizacija po kanalima",
     values: [false, false, true],
   },
 ];
