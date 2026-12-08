@@ -2675,6 +2675,16 @@ select.float-field-input {
     color 0.28s ease;
 }
 
+/* Opt-in: centre the resting label inside the input's visible box. The
+   input parks its raised label in a 1.5rem top pad vs 0.55rem bottom, so
+   the resting label (on the first line) sits ~6px below the box centre and
+   reads as dropped. Box = 1.5rem+1.25rem+0.55rem+2px border = 54.8px; a
+   20px label centred in it starts at (54.8-20)/2 = 17.4px. The raised
+   state below keeps higher specificity and still wins on focus/fill. */
+.float-field--center-rest .float-field-label {
+  transform: translateY(17.4px);
+}
+
 .float-field-input:focus ~ .float-field-label,
 .float-field-input:not(:placeholder-shown) ~ .float-field-label,
 .float-field-label--pinned {

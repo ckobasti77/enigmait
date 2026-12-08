@@ -48,7 +48,7 @@ export default function DvisionPasswordGate() {
           </div>
 
           <form action={formAction} className="mt-7 space-y-4">
-            <div className="float-field">
+            <div className="float-field float-field--center-rest">
               <input
                 id="dvision-password"
                 name="password"
