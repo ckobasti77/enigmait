@@ -191,7 +191,10 @@ export default function PricingCard({
               <span className="font-semibold tabular-nums text-[var(--dv-accent)]">
                 {formatEu(calc.savings)} €
               </span>{" "}
-              · plaća se odjednom za {calc.months} {meseci(calc.months)}
+              · plaćanje u 3 rate:{" "}
+              <span className="font-medium tabular-nums text-theme-primary">
+                40% – 30% – 30%
+              </span>
             </p>
           </div>
         </div>
